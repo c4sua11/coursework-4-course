@@ -18,3 +18,5 @@ __pycache__/
 *.pyc
 *.tsbuildinfo
 *_backup.docx
+~$*.docx
+docs/build_full_coursework.py
