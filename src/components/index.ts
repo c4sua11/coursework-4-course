@@ -6,3 +6,4 @@ export * from './Alert';
 export * from './Modal';
 export * from './Select';
 export * from './Tabs';
+export * from './AIThemeAssistant';

@@ -119,7 +119,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
 
         {/* Содержимое уведомления */}
         <div className="flex-1 min-w-0">
-          {title && <h5 className="font-semibold text-sm leading-tight mb-1">{title}</h5>}
+          {title && <div className="font-semibold text-sm leading-tight mb-1">{title}</div>}
           {children && <div className="text-sm opacity-90 leading-relaxed">{children}</div>}
         </div>
 
