@@ -75,6 +75,20 @@ describe('Компонент Checkbox', () => {
     expect(handleChange).not.toHaveBeenCalled();
   });
 
+  it('работает в неуправляемом режиме с defaultChecked', async () => {
+    const user = userEvent.setup();
+    render(<Checkbox label="Автономный флажок" defaultChecked />);
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Автономный флажок' });
+    expect(checkbox).toBeChecked();
+
+    await user.click(checkbox);
+    expect(checkbox).not.toBeChecked();
+
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+  });
+
   it('проходит автоматический аудит доступности axe-core (0 нарушений)', async () => {
     const { container } = render(
       <div className="space-y-3">

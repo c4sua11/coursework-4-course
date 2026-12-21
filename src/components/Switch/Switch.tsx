@@ -123,7 +123,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
 
         {/* Текстовая подпись и описание */}
         {(label || description) && (
-          <div className="flex flex-col cursor-pointer" onClick={handleToggle}>
+          <div className="flex flex-col">
             {label && (
               <label
                 htmlFor={switchId}
@@ -140,7 +140,12 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
             {description && (
               <p
                 id={descriptionId}
-                className={cn('text-muted-foreground mt-0.5 leading-normal', styles.desc)}
+                onClick={handleToggle}
+                className={cn(
+                  'text-muted-foreground mt-0.5 leading-normal cursor-pointer',
+                  disabled && 'cursor-not-allowed',
+                  styles.desc
+                )}
               >
                 {description}
               </p>

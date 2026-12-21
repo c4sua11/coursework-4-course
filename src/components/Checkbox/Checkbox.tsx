@@ -1,4 +1,4 @@
-import { forwardRef, useId, useEffect, useRef } from 'react';
+import { forwardRef, useId, useEffect, useRef, useState } from 'react';
 import { CheckboxProps, CheckboxSize } from './types';
 import { cn } from '../../lib/utils';
 
@@ -38,6 +38,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       disabled = false,
       className,
       checked,
+      defaultChecked,
       onChange,
       ...props
     },
@@ -50,7 +51,18 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
     const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
+    const [uncontrolledChecked, setUncontrolledChecked] = useState(Boolean(defaultChecked));
+    const isControlled = checked !== undefined;
+    const isChecked = isControlled ? checked : uncontrolledChecked;
+
     const internalRef = useRef<HTMLInputElement | null>(null);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!isControlled) {
+        setUncontrolledChecked(e.target.checked);
+      }
+      onChange?.(e);
+    };
 
     // Синхронизация indeterminate состояния в DOM-узле чекбокса
     useEffect(() => {
@@ -65,64 +77,66 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
     return (
       <div className={cn('flex items-start gap-2.5', className)}>
-        <div className="relative flex items-center justify-center pt-0.5">
-          {/* Доступный скрытый нативный инпут для работы клавиатуры и скринридеров */}
-          <input
-            ref={(node) => {
-              internalRef.current = node;
-              if (typeof ref === 'function') {
-                ref(node);
-              } else if (ref) {
-                (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
-              }
-            }}
-            type="checkbox"
-            id={inputId}
-            disabled={disabled}
-            checked={checked}
-            aria-checked={isIndeterminate ? 'mixed' : undefined}
-            aria-invalid={hasError ? 'true' : undefined}
-            aria-describedby={describedBy}
-            onChange={onChange}
-            className="peer sr-only"
-            {...props}
-          />
+        <div className="relative flex items-center justify-center shrink-0 pt-0.5">
+          <div className={cn('relative inline-flex items-center justify-center', styles.box)}>
+            {/* Прозрачный нативный инпут поверх квадратика: клик работает и по квадрату, и по label */}
+            <input
+              ref={(node) => {
+                internalRef.current = node;
+                if (typeof ref === 'function') {
+                  ref(node);
+                } else if (ref) {
+                  (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+                }
+              }}
+              type="checkbox"
+              id={inputId}
+              disabled={disabled}
+              checked={isChecked}
+              aria-checked={isIndeterminate ? 'mixed' : undefined}
+              aria-invalid={hasError ? 'true' : undefined}
+              aria-describedby={describedBy}
+              onChange={handleChange}
+              className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+              {...props}
+            />
 
-          {/* Кастомный визуальный чекбокс */}
-          <div
-            className={cn(
-              'border-2 border-input bg-background flex items-center justify-center transition-all duration-150 select-none shadow-sm',
-              // Доступный фокус-ринг по WCAG 2.4.7
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',
-              // Состояние checked или indeterminate
-              (checked || isIndeterminate) && 'bg-primary border-primary text-primary-foreground',
-              // Состояние ошибки
-              hasError && 'border-destructive focus-visible:ring-destructive',
-              // Состояние disabled
-              disabled && 'opacity-60 cursor-not-allowed bg-muted/40 shadow-none border-border',
-              styles.box
-            )}
-            aria-hidden="true"
-          >
-            {/* Иконка галочки */}
-            {checked && !isIndeterminate && (
-              <svg
-                className={cn('stroke-current stroke-[3] fill-none', styles.icon)}
-                viewBox="0 0 24 24"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            )}
+            {/* Кастомный визуальный чекбокс */}
+            <div
+              className={cn(
+                'pointer-events-none border-2 border-input bg-background flex items-center justify-center transition-all duration-150 select-none shadow-sm',
+                // Доступный фокус-ринг по WCAG 2.4.7
+                'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background',
+                // Состояние checked или indeterminate
+                (isChecked || isIndeterminate) && 'bg-primary border-primary text-primary-foreground',
+                // Состояние ошибки
+                hasError && 'border-destructive focus-visible:ring-destructive',
+                // Состояние disabled
+                disabled && 'opacity-60 cursor-not-allowed bg-muted/40 shadow-none border-border',
+                styles.box
+              )}
+              aria-hidden="true"
+            >
+              {/* Иконка галочки */}
+              {isChecked && !isIndeterminate && (
+                <svg
+                  className={cn('stroke-current stroke-[3] fill-none', styles.icon)}
+                  viewBox="0 0 24 24"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              )}
 
-            {/* Иконка черточки для промежуточного состояния (indeterminate) */}
-            {isIndeterminate && (
-              <svg
-                className={cn('stroke-current stroke-[3] fill-none', styles.icon)}
-                viewBox="0 0 24 24"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            )}
+              {/* Иконка черточки для промежуточного состояния (indeterminate) */}
+              {isIndeterminate && (
+                <svg
+                  className={cn('stroke-current stroke-[3] fill-none', styles.icon)}
+                  viewBox="0 0 24 24"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              )}
+            </div>
           </div>
         </div>
 
