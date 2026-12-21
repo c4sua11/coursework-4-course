@@ -32,10 +32,11 @@ export default defineConfig({
           storybookTest({
             configDir: path.join(dirname, '.storybook'),
           }),
-          // Фикс бага @storybook/addon-vitest 10.6.2 с кириллическими путями:
-          // convertToFilePath заменяет только %20 и не декодирует UTF-8 в import.meta.url
+          // Фикс совместимости @storybook/addon-vitest 10.6.2 с Vitest 5:
+          // 1) декодирование кириллицы в import.meta.url;
+          // 2) адаптер default-экспорта для coverage-reporter.
           {
-            name: 'storybook-cyrillic-url-fix',
+            name: 'storybook-vitest5-compat',
             enforce: 'post',
             transform(code, id) {
               if (!id.includes('.stories.')) return null;
@@ -45,6 +46,17 @@ export default defineConfig({
                 code: code.replace(target, 'convertToFilePath(decodeURIComponent(import.meta.url))'),
                 map: null,
               };
+            },
+            configureVitest({ vitest }) {
+              const reporters = vitest.config.coverage?.reporter;
+              const shimPath = path.join(dirname, '.storybook', 'coverage-reporter-shim.mjs');
+              if (Array.isArray(reporters)) {
+                for (const r of reporters) {
+                  if (Array.isArray(r) && r[0] === '@storybook/addon-vitest/internal/coverage-reporter') {
+                    r[0] = shimPath;
+                  }
+                }
+              }
             },
           },
         ],

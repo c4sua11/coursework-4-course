@@ -9,15 +9,16 @@ const StoryThemeBridge: React.FC<{
   theme: Theme;
   children: React.ReactNode;
 }> = ({ theme, children }) => {
-  const { setTheme, resolvedTheme, isHighContrast } = useTheme();
+  const { setTheme, isHighContrast } = useTheme();
 
   useEffect(() => {
     setTheme(theme);
   }, [theme, setTheme]);
 
+  // data-theme ставится ThemeProvider на <html>, поэтому не дублируем его здесь:
+  // иначе селектор [data-theme="..."] на внутреннем div перебивает inline-переменные ИИ-темы.
   return (
     <div
-      data-theme={resolvedTheme}
       className={`min-h-[160px] p-6 bg-background text-foreground transition-colors rounded-lg font-sans ${
         isHighContrast ? 'border-2 border-foreground' : 'border border-border'
       }`}
