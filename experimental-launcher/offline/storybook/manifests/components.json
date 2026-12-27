@@ -1,0 +1,1293 @@
+{
+  "v": 0,
+  "components": {
+    "ai-themes-aithemeassistant": {
+      "id": "ai-themes-aithemeassistant",
+      "name": "AIThemeAssistant",
+      "path": "./src/components/AIThemeAssistant/AIThemeAssistant.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AIThemeAssistant",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\AIThemeAssistant\\AIThemeAssistant.tsx",
+        "actualName": "AIThemeAssistant",
+        "exportName": "AIThemeAssistant",
+        "props": {
+          "defaultBrandHex": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Начальный цвет бренда в формате HEX",
+            "defaultValue": {
+              "value": "'#2563eb'",
+              "computed": false
+            }
+          },
+          "defaultBaseMode": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'light' | 'dark' | 'high-contrast'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'light'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'dark'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'high-contrast'"
+                }
+              ]
+            },
+            "description": "Начальный режим базовой палитры",
+            "defaultValue": {
+              "value": "'light'",
+              "computed": false
+            }
+          },
+          "defaultTargetLevel": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'AA' | 'AAA'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'AA'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'AAA'"
+                }
+              ]
+            },
+            "description": "Целевой стандарт доступности WCAG",
+            "defaultValue": {
+              "value": "'AAA'",
+              "computed": false
+            }
+          },
+          "autoApply": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Автоматически применять сгенерированные токены к документу",
+            "defaultValue": {
+              "value": "true",
+              "computed": false
+            }
+          },
+          "onThemeGenerated": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(result: GeneratedThemeResult) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "GeneratedThemeResult"
+                    },
+                    "name": "result"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Callback при успешной генерации и оценке темы"
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Дополнительные CSS-классы"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "ai-themes-aithemeassistant--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AIThemeAssistant\r\n    defaultBrandHex=\"#2563eb\"\r\n    defaultBaseMode=\"light\"\r\n    defaultTargetLevel=\"AAA\"\r\n    autoApply />;"
+        },
+        {
+          "id": "ai-themes-aithemeassistant--dark-brand-explorer",
+          "name": "Dark Brand Explorer",
+          "snippet": "const DarkBrandExplorer = () => <AIThemeAssistant\r\n    defaultBrandHex=\"#7c3aed\"\r\n    defaultBaseMode=\"dark\"\r\n    defaultTargetLevel=\"AA\"\r\n    autoApply />;"
+        }
+      ],
+      "import": "import { AIThemeAssistant } from 'accessible-ui-kit';"
+    },
+    "компоненты-alert": {
+      "id": "компоненты-alert",
+      "name": "Alert",
+      "path": "./src/components/Alert/Alert.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Alert",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Alert\\Alert.tsx",
+        "actualName": "Alert",
+        "exportName": "Alert",
+        "props": {
+          "status": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'info' | 'success' | 'warning' | 'error'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'info'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'success'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'warning'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'error'"
+                }
+              ]
+            },
+            "description": "Статус уведомления, определяющий цветовую гамму, иконку и роль доступности",
+            "defaultValue": {
+              "value": "'info'",
+              "computed": false
+            }
+          },
+          "title": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Заголовок уведомления"
+          },
+          "children": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Основное текстовое содержимое"
+          },
+          "icon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Пользовательская иконка (переопределяет стандартную)"
+          },
+          "hideIcon": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Скрыть иконку",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "onClose": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Callback при закрытии уведомления (при передаче рендерится доступная кнопка закрытия)"
+          },
+          "closeLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Подпись для кнопки закрытия (для скринридеров aria-label)",
+            "defaultValue": {
+              "value": "'Закрыть уведомление'",
+              "computed": false
+            }
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "компоненты-alert--info",
+          "name": "Info",
+          "snippet": "const Info = () => <Alert status=\"info\" title=\"Доступно обновление\">Вышла новая версия дизайн-системы v1.2. Ознакомьтесь со списком изменений.</Alert>;"
+        },
+        {
+          "id": "компоненты-alert--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Alert status=\"success\" title=\"Изменения сохранены\">Все параметры темы оформления успешно применены к профилю.</Alert>;"
+        },
+        {
+          "id": "компоненты-alert--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <Alert status=\"warning\" title=\"Низкий уровень контраста\">Выбранная пользовательская цветовая схема может затруднить чтение текста.</Alert>;"
+        },
+        {
+          "id": "компоненты-alert--error-alert",
+          "name": "Error Alert",
+          "snippet": "const ErrorAlert = () => <Alert status=\"error\" title=\"Ошибка аутентификации\">Не удалось проверить цифровую подпись сессии. Повторите попытку входа.</Alert>;"
+        },
+        {
+          "id": "компоненты-alert--closable",
+          "name": "Closable",
+          "snippet": "const Closable = () => <Alert\r\n    status=\"info\"\r\n    title=\"Временное уведомление\"\r\n    onClose={() => alert('Уведомление закрыто!')}>Это сообщение можно закрыть нажатием на крестик или клавишей Enter/Space.</Alert>;"
+        },
+        {
+          "id": "компоненты-alert--all-statuses",
+          "name": "All Statuses",
+          "snippet": "const AllStatuses = () => (\r\n  <div className=\"space-y-4 max-w-xl\">\r\n    <Alert status=\"info\" title=\"Информационное сообщение\" onClose={() => {}}>\r\n      Полезная подсказка о работе интерфейса.\r\n    </Alert>\r\n    <Alert status=\"success\" title=\"Успешная операция\" onClose={() => {}}>\r\n      Транзакция успешно обработана.\r\n    </Alert>\r\n    <Alert status=\"warning\" title=\"Предупреждение системы\" onClose={() => {}}>\r\n      Срок действия сессии истекает через 5 минут.\r\n    </Alert>\r\n    <Alert status=\"error\" title=\"Критическая ошибка\" onClose={() => {}}>\r\n      Не удалось соединиться с сервером базы данных.\r\n    </Alert>\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { Alert } from 'accessible-ui-kit';"
+    },
+    "компоненты-button": {
+      "id": "компоненты-button",
+      "name": "Button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Button\\Button.tsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'primary'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'secondary'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'outline'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'ghost'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'danger'"
+                }
+              ]
+            },
+            "description": "Визуальный вариант кнопки",
+            "defaultValue": {
+              "value": "'primary'",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'sm' | 'md' | 'lg'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'sm'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'md'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'lg'"
+                }
+              ]
+            },
+            "description": "Размер кнопки",
+            "defaultValue": {
+              "value": "'md'",
+              "computed": false
+            }
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Состояние загрузки (блокирует клики и добавляет aria-busy=\"true\")",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "loadingText": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Текст, отображаемый во время загрузки (для скринридеров и визуально)"
+          },
+          "leftIcon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Иконка слева от текста"
+          },
+          "rightIcon": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Иконка справа от текста"
+          },
+          "fullWidth": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Растянуть кнопку на всю ширину контейнера",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "type": {
+            "defaultValue": {
+              "value": "'button'",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "компоненты-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\" size=\"md\">Основное действие</Button>;"
+        },
+        {
+          "id": "компоненты-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\" size=\"md\">Вторичное действие</Button>;"
+        },
+        {
+          "id": "компоненты-button--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Button variant=\"outline\" size=\"md\">Контурная кнопка</Button>;"
+        },
+        {
+          "id": "компоненты-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\" size=\"md\">Прозрачная кнопка</Button>;"
+        },
+        {
+          "id": "компоненты-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"danger\" size=\"md\">Удалить объект</Button>;"
+        },
+        {
+          "id": "компоненты-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\r\n  <div className=\"flex items-center gap-3\">\r\n    <Button size=\"sm\">Small (sm)</Button>\r\n    <Button size=\"md\">Medium (md)</Button>\r\n    <Button size=\"lg\">Large (lg)</Button>\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-button--loading-state",
+          "name": "Loading State",
+          "snippet": "const LoadingState = () => (\r\n  <div className=\"flex items-center gap-3\">\r\n    <Button isLoading loadingText=\"Сохранение данных...\">\r\n      Сохранить\r\n    </Button>\r\n    <Button isLoading variant=\"secondary\">\r\n      Загрузка\r\n    </Button>\r\n    <Button isLoading variant=\"danger\" loadingText=\"Удаление...\">\r\n      Удалить\r\n    </Button>\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-button--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\r\n  <div className=\"flex items-center gap-3\">\r\n    <Button\r\n      leftIcon={\r\n        <svg className=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\r\n          <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 4v16m8-8H4\" />\r\n        </svg>\r\n      }\r\n    >\r\n      Создать проект\r\n    </Button>\r\n    <Button\r\n      variant=\"secondary\"\r\n      rightIcon={\r\n        <svg className=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\r\n          <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M9 5l7 7-7 7\" />\r\n        </svg>\r\n      }\r\n    >\r\n      Далее\r\n    </Button>\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Неактивная кнопка</Button>;"
+        }
+      ],
+      "import": "import { Button } from 'accessible-ui-kit';"
+    },
+    "компоненты-checkbox": {
+      "id": "компоненты-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/Checkbox/Checkbox.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Checkbox",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Checkbox\\Checkbox.tsx",
+        "actualName": "Checkbox",
+        "exportName": "Checkbox",
+        "props": {
+          "label": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Текстовая подпись чекбокса"
+          },
+          "description": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Дополнительное описание (связывается через aria-describedby)"
+          },
+          "isIndeterminate": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Промежуточное состояние (aria-checked=\"mixed\")",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | boolean",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "boolean"
+                }
+              ]
+            },
+            "description": "Сообщение об ошибке валидации"
+          },
+          "checkboxSize": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'sm' | 'md' | 'lg'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'sm'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'md'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'lg'"
+                }
+              ]
+            },
+            "description": "Размер чекбокса",
+            "defaultValue": {
+              "value": "'md'",
+              "computed": false
+            }
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "компоненты-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Checkbox label=\"Запомнить меня на этом устройстве\" />;"
+        },
+        {
+          "id": "компоненты-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => <Checkbox label=\"Получать ежемесячный дайджест\" defaultChecked />;"
+        },
+        {
+          "id": "компоненты-checkbox--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => <Checkbox\r\n    label=\"Двухфакторная аутентификация\"\r\n    description=\"Запрашивать код подтверждения из SMS при каждом входе с нового устройства.\"\r\n    defaultChecked />;"
+        },
+        {
+          "id": "компоненты-checkbox--indeterminate-state",
+          "name": "Indeterminate State",
+          "snippet": "const IndeterminateState = () => <Checkbox label=\"Выбрать все элементы (выбраны частично)\" isIndeterminate />;"
+        },
+        {
+          "id": "компоненты-checkbox--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\r\n  <div className=\"space-y-3\">\r\n    <Checkbox checkboxSize=\"sm\" label=\"Размер Small (sm)\" defaultChecked />\r\n    <Checkbox checkboxSize=\"md\" label=\"Размер Medium (md)\" defaultChecked />\r\n    <Checkbox checkboxSize=\"lg\" label=\"Размер Large (lg)\" defaultChecked />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\r\n  <div className=\"space-y-3\">\r\n    <Checkbox label=\"Заблокировано (не активно)\" disabled />\r\n    <Checkbox label=\"Заблокировано (активно)\" disabled defaultChecked />\r\n    <Checkbox label=\"Заблокировано (indeterminate)\" disabled isIndeterminate />\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { Checkbox } from 'accessible-ui-kit';"
+    },
+    "компоненты-input": {
+      "id": "компоненты-input",
+      "name": "Input",
+      "path": "./src/components/Input/Input.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Input",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Input\\Input.tsx",
+        "actualName": "Input",
+        "exportName": "Input",
+        "props": {
+          "label": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Текстовая подпись поля (связывается через htmlFor -> id по стандарту WCAG)"
+          },
+          "helperText": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Вспомогательный поясняющий текст (связывается через aria-describedby)"
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | boolean",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "boolean"
+                }
+              ]
+            },
+            "description": "Сообщение об ошибке валидации (устанавливает aria-invalid=\"true\" и role=\"alert\")"
+          },
+          "leftElement": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Элемент/иконка в левой части поля (например, лупа поиска)"
+          },
+          "rightElement": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Элемент/иконка в правой части поля (например, кнопка очистки или переключатель пароля)"
+          },
+          "inputSize": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'sm' | 'md' | 'lg'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'sm'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'md'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'lg'"
+                }
+              ]
+            },
+            "description": "Размер поля ввода",
+            "defaultValue": {
+              "value": "'md'",
+              "computed": false
+            }
+          },
+          "fullWidth": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Растянуть на всю ширину контейнера",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "isRequired": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Флаг обязательного для заполнения поля",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "disabled": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "компоненты-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Input label=\"Имя пользователя\" placeholder=\"Введите ваше имя\" />;"
+        },
+        {
+          "id": "компоненты-input--with-helper-text",
+          "name": "With Helper Text",
+          "snippet": "const WithHelperText = () => <Input\r\n    label=\"Электронная почта\"\r\n    placeholder=\"example@domain.com\"\r\n    helperText=\"Мы не передаем ваши данные третьим лицам.\" />;"
+        },
+        {
+          "id": "компоненты-input--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <Input\r\n    label=\"Пароль\"\r\n    type=\"password\"\r\n    defaultValue=\"123\"\r\n    error=\"Пароль должен содержать не менее 8 символов\" />;"
+        },
+        {
+          "id": "компоненты-input--required-field",
+          "name": "Required Field",
+          "snippet": "const RequiredField = () => <Input label=\"Номер телефона\" placeholder=\"+7 (999) 000-00-00\" isRequired />;"
+        },
+        {
+          "id": "компоненты-input--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\r\n  <div className=\"space-y-4 max-w-sm\">\r\n    <Input\r\n      label=\"Поиск по сайту\"\r\n      placeholder=\"Поиск компонентов...\"\r\n      leftElement={\r\n        <svg className=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\r\n          <path\r\n            strokeLinecap=\"round\"\r\n            strokeLinejoin=\"round\"\r\n            strokeWidth={2}\r\n            d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"\r\n          />\r\n        </svg>\r\n      }\r\n    />\r\n    <Input\r\n      label=\"Стоимость\"\r\n      placeholder=\"0.00\"\r\n      rightElement={<span className=\"text-xs font-semibold\">₽/мес</span>}\r\n    />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-input--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\r\n  <div className=\"space-y-4 max-w-sm\">\r\n    <Input label=\"Размер Small (sm)\" inputSize=\"sm\" placeholder=\"Компактное поле\" />\r\n    <Input label=\"Размер Medium (md)\" inputSize=\"md\" placeholder=\"Стандартное поле\" />\r\n    <Input label=\"Размер Large (lg)\" inputSize=\"lg\" placeholder=\"Крупное поле\" />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Input label=\"Заблокированное поле\" value=\"Значение нельзя изменить\" disabled />;"
+        }
+      ],
+      "import": "import { Input } from 'accessible-ui-kit';"
+    },
+    "компоненты-modal-dialog": {
+      "id": "компоненты-modal-dialog",
+      "name": "Modal",
+      "path": "./src/components/Modal/Modal.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component definition found",
+        "message": "File: C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Modal\\Modal.tsx\nError:\nNo suitable component definition found.\nYou can debug your component file in this playground: https://react-docgen.dev/playground\nCode:\nimport React, { useEffect, useId, useRef } from 'react';\nimport { createPortal } from 'react-dom';\nimport { ModalProps, ModalSize } from './types';\nimport { useFocusTrap } from '../../lib/useFocusTrap';\nimport { cn } from '../../lib/utils';\n\nconst sizeMap: Record<ModalSize, string> = {\n  sm: 'max-w-sm',\n  md: 'max-w-md',\n  lg: 'max-w-lg',\n  xl: 'max-w-2xl',\n  full: 'max-w-[calc(100vw-2rem)] min-h-[calc(100vh-2rem)]',\n};\n\nexport const Modal: React.FC<ModalProps> = ({\n  isOpen,\n  onClose,\n  title,\n  description,\n  children,\n  footer,\n  size = 'md',\n  closeOnOverlayClick = true,\n  closeOnEsc = true,\n  initialFocusRef,\n  finalFocusRef,\n  hideCloseButton = false,\n  className,\n}) => {\n  const generatedId = useId();\n  const titleId = title ? `modal-title-${generatedId}` : undefined;\n  const descriptionId = description ? `modal-desc-${generatedId}` : undefined;\n\n  const dialogRef = useRef<HTMLDivElement>(null);\n\n  // Подключаем доступную циклическую ловушку фокуса\n  useFocusTrap(dialogRef, { isOpen, initialFocusRef, finalFocusRef });\n\n  // Блокировка прокрутки основного содержимого страницы\n  useEffect(() => {\n    if (!isOpen || typeof document === 'undefined') return;\n\n    const originalOverflow = document.body.style.overflow;\n    document.body.style.overflow = 'hidden';\n\n    return () => {\n      document.body.style.overflow = originalOverflow;\n    };\n  }, [isOpen]);\n\n  // Обработка клавиши Escape для закрытия\n  useEffect(() => {\n    if (!isOpen || !closeOnEsc || typeof document === 'undefined') return;\n\n    const handleKeyDown = (e: KeyboardEvent) => {\n      if (e.key === 'Escape') {\n        e.stopPropagation();\n        onClose();\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n    return () => document.removeEventListener('keydown', handleKeyDown);\n  }, [isOpen, closeOnEsc, onClose]);\n\n  if (!isOpen || typeof document === 'undefined') {\n    return null;\n  }\n\n  return createPortal(\n    <div\n      className=\"fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto\"\n      data-testid=\"modal-portal\"\n    >\n      {/* Затемненный оверлей/бэкдроп */}\n      <div\n        className=\"fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 animate-in fade-in\"\n        aria-hidden=\"true\"\n        onClick={closeOnOverlayClick ? onClose : undefined}\n      />\n\n      {/* Контейнер модального диалога по стандарту WAI-ARIA Dialog */}\n      <div\n        ref={dialogRef}\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId}\n        aria-describedby={descriptionId}\n        tabIndex={-1}\n        className={cn(\n          // Базовая геометрия и оформление\n          'relative w-full rounded-[var(--radius)] bg-card text-card-foreground border border-border shadow-2xl',\n          'p-6 z-10 transition-all duration-200 animate-in zoom-in-95',\n          'focus:outline-none',\n          sizeMap[size],\n          className\n        )}\n      >\n        {/* Кнопка закрытия в верхнем правом углу */}\n        {!hideCloseButton && (\n          <button\n            type=\"button\"\n            onClick={onClose}\n            aria-label=\"Закрыть диалоговое окно\"\n            className={cn(\n              'absolute right-4 top-4 p-1.5 rounded-[calc(var(--radius)-4px)] text-muted-foreground hover:text-foreground',\n              'hover:bg-muted transition-colors',\n              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'\n            )}\n          >\n            <svg className=\"w-4 h-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" aria-hidden=\"true\">\n              <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M6 18L18 6M6 6l12 12\" />\n            </svg>\n          </button>\n        )}\n\n        {/* Шапка модального окна */}\n        {(title || description) && (\n          <header className=\"mb-4 pr-6\">\n            {title && (\n              <h3 id={titleId} className=\"text-lg font-bold tracking-tight text-foreground\">\n                {title}\n              </h3>\n            )}\n            {description && (\n              <p id={descriptionId} className=\"text-sm text-muted-foreground mt-1 leading-relaxed\">\n                {description}\n              </p>\n            )}\n          </header>\n        )}\n\n        {/* Основное тело */}\n        <div className=\"text-sm text-foreground/90 leading-relaxed\">{children}</div>\n\n        {/* Подвал с кнопками действий */}\n        {footer && <footer className=\"mt-6 flex items-center justify-end gap-3 pt-3 border-t\">{footer}</footer>}\n      </div>\n    </div>,\n    document.body\n  );\n};\n\nModal.displayName = 'Modal';\n"
+      },
+      "stories": [
+        {
+          "id": "компоненты-modal-dialog--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\r\n  const [isOpen, setIsOpen] = useState(false);\r\n\r\n  return (\r\n    <div>\r\n      <Button onClick={() => setIsOpen(true)}>Открыть модальное окно</Button>\r\n\r\n      <Modal\r\n        isOpen={isOpen}\r\n        onClose={() => setIsOpen(false)}\r\n        title=\"Справка по доступности\"\r\n        description=\"Основные принципы работы с экранными дикторами и клавиатурой.\"\r\n        footer={\r\n          <>\r\n            <Button variant=\"secondary\" onClick={() => setIsOpen(false)}>\r\n              Закрыть\r\n            </Button>\r\n            <Button onClick={() => setIsOpen(false)}>Понятно</Button>\r\n          </>\r\n        }\r\n      >\r\n        <div className=\"space-y-3\">\r\n          <p>\r\n            Данное модальное окно удерживает фокус пользователя внутри своих границ. При нажатии\r\n            клавиши <code>Tab</code> на последней кнопке фокус переходит на кнопку закрытия.\r\n          </p>\r\n          <p>\r\n            Нажатие клавиши <code>Escape</code> мгновенно закрывает окно и возвращает фокус на\r\n            исходную кнопку.\r\n          </p>\r\n        </div>\r\n      </Modal>\r\n    </div>\r\n  );\r\n};"
+        },
+        {
+          "id": "компоненты-modal-dialog--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => {\r\n  const [isOpen, setIsOpen] = useState(false);\r\n  const initialInputRef = useRef<HTMLInputElement>(null);\r\n\r\n  return (\r\n    <div>\r\n      <Button onClick={() => setIsOpen(true)}>Редактировать профиль</Button>\r\n\r\n      <Modal\r\n        isOpen={isOpen}\r\n        onClose={() => setIsOpen(false)}\r\n        title=\"Редактирование профиля\"\r\n        description=\"Обновите контактную информацию вашей учетной записи.\"\r\n        initialFocusRef={initialInputRef}\r\n        footer={\r\n          <>\r\n            <Button variant=\"secondary\" onClick={() => setIsOpen(false)}>\r\n              Отмена\r\n            </Button>\r\n            <Button onClick={() => setIsOpen(false)}>Сохранить изменения</Button>\r\n          </>\r\n        }\r\n      >\r\n        <form className=\"space-y-4\" onSubmit={(e) => e.preventDefault()}>\r\n          <Input\r\n            ref={initialInputRef}\r\n            label=\"Полное имя\"\r\n            defaultValue=\"Иван Иванов\"\r\n            isRequired\r\n          />\r\n          <Input\r\n            label=\"Рабочий email\"\r\n            type=\"email\"\r\n            defaultValue=\"ivan@example.com\"\r\n            helperText=\"На этот адрес будут приходить уведомления.\"\r\n          />\r\n          <Checkbox label=\"Уведомлять о входах с новых устройств\" defaultChecked />\r\n        </form>\r\n      </Modal>\r\n    </div>\r\n  );\r\n};"
+        },
+        {
+          "id": "компоненты-modal-dialog--confirmation-dialog",
+          "name": "Confirmation Dialog",
+          "snippet": "const ConfirmationDialog = () => {\r\n  const [isOpen, setIsOpen] = useState(false);\r\n\r\n  return (\r\n    <div>\r\n      <Button variant=\"danger\" onClick={() => setIsOpen(true)}>\r\n        Удалить аккаунт\r\n      </Button>\r\n\r\n      <Modal\r\n        isOpen={isOpen}\r\n        onClose={() => setIsOpen(false)}\r\n        title=\"Подтверждение удаления\"\r\n        size=\"sm\"\r\n        footer={\r\n          <>\r\n            <Button variant=\"secondary\" onClick={() => setIsOpen(false)}>\r\n              Отмена\r\n            </Button>\r\n            <Button variant=\"danger\" onClick={() => setIsOpen(false)}>\r\n              Да, удалить\r\n            </Button>\r\n          </>\r\n        }\r\n      >\r\n        <p className=\"text-muted-foreground\">\r\n          Вы уверены? Все ваши сохраненные данные и настройки тем будут безвозвратно удалены.\r\n        </p>\r\n      </Modal>\r\n    </div>\r\n  );\r\n};"
+        }
+      ],
+      "import": "import { Button, Checkbox, Input, Modal } from 'accessible-ui-kit';"
+    },
+    "компоненты-select-listbox": {
+      "id": "компоненты-select-listbox",
+      "name": "Select",
+      "path": "./src/components/Select/Select.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Select",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Select\\Select.tsx",
+        "actualName": "Select",
+        "exportName": "Select",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Идентификатор компонента"
+          },
+          "options": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "SelectOption"
+                }
+              ],
+              "raw": "SelectOption[]"
+            },
+            "description": "Список доступных вариантов выбора"
+          },
+          "value": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Текущее выбранное значение (для контролируемого режима)"
+          },
+          "defaultValue": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Значение по умолчанию (для неконтролируемого режима)"
+          },
+          "onChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "value"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Callback при изменении выбранного значения"
+          },
+          "placeholder": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Текст-плейсхолдер, когда ничего не выбрано",
+            "defaultValue": {
+              "value": "'Выберите вариант...'",
+              "computed": false
+            }
+          },
+          "label": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Текстовая подпись поля (label)"
+          },
+          "helperText": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Вспомогательный текст-подсказка"
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | boolean",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "boolean"
+                }
+              ]
+            },
+            "description": "Ошибка валидации"
+          },
+          "disabled": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Блокировка выпадающего списка",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "isRequired": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Обязательное поле формы",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "name": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Имя поля для интеграции с HTML-формами"
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Дополнительные CSS классы"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "компоненты-select-listbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Select\r\n    label=\"Основной стек фронтенда\"\r\n    options={[\r\n      { value: 'react', label: 'React.js' },\r\n      { value: 'vue', label: 'Vue.js' },\r\n      { value: 'svelte', label: 'Svelte' },\r\n      { value: 'angular', label: 'Angular', disabled: true },\r\n      { value: 'solid', label: 'Solid.js' },\r\n    ]}\r\n    placeholder=\"Выберите технологию...\" />;"
+        },
+        {
+          "id": "компоненты-select-listbox--with-preselected",
+          "name": "With Preselected",
+          "snippet": "const WithPreselected = () => <Select\r\n    label=\"Тема оформления\"\r\n    defaultValue=\"vue\"\r\n    options={[\r\n      { value: 'react', label: 'React.js' },\r\n      { value: 'vue', label: 'Vue.js' },\r\n      { value: 'svelte', label: 'Svelte' },\r\n      { value: 'angular', label: 'Angular', disabled: true },\r\n      { value: 'solid', label: 'Solid.js' },\r\n    ]} />;"
+        },
+        {
+          "id": "компоненты-select-listbox--with-helper-text",
+          "name": "With Helper Text",
+          "snippet": "const WithHelperText = () => <Select\r\n    label=\"Роль в команде\"\r\n    placeholder=\"Выберите должность...\"\r\n    options={[\r\n      { value: 'dev', label: 'Frontend Developer' },\r\n      { value: 'qa', label: 'QA Engineer' },\r\n      { value: 'design', label: 'UI/UX Designer' },\r\n    ]}\r\n    helperText=\"Роль определяет уровень доступа к внутренним проектам.\" />;"
+        },
+        {
+          "id": "компоненты-select-listbox--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <Select\r\n    label=\"Регион доставки\"\r\n    placeholder=\"Выберите город...\"\r\n    options={[\r\n      { value: 'msk', label: 'Москва' },\r\n      { value: 'spb', label: 'Санкт-Петербург' },\r\n    ]}\r\n    error=\"Пожалуйста, выберите город из списка\"\r\n    isRequired />;"
+        },
+        {
+          "id": "компоненты-select-listbox--long-list",
+          "name": "Long List",
+          "snippet": "const LongList = () => <Select\r\n    label=\"Часовой пояс\"\r\n    placeholder=\"Выберите часовой пояс...\"\r\n    options={Array.from({ length: 20 }, (_, i) => ({\r\n      value: `gmt-${i}`,\r\n      label: `UTC ${i >= 10 ? '+' : '+0'}${i}:00 (Город ${i + 1})`,\r\n    }))} />;"
+        },
+        {
+          "id": "компоненты-select-listbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Select\r\n    label=\"Заблокированный выбор\"\r\n    options={[\r\n      { value: 'react', label: 'React.js' },\r\n      { value: 'vue', label: 'Vue.js' },\r\n      { value: 'svelte', label: 'Svelte' },\r\n      { value: 'angular', label: 'Angular', disabled: true },\r\n      { value: 'solid', label: 'Solid.js' },\r\n    ]}\r\n    defaultValue=\"react\"\r\n    disabled />;"
+        }
+      ],
+      "import": "import { Select } from 'accessible-ui-kit';"
+    },
+    "компоненты-switch": {
+      "id": "компоненты-switch",
+      "name": "Switch",
+      "path": "./src/components/Switch/Switch.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Switch",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Switch\\Switch.tsx",
+        "actualName": "Switch",
+        "exportName": "Switch",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Уникальный идентификатор"
+          },
+          "label": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Текстовая подпись переключателя"
+          },
+          "description": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": "Дополнительное описание (aria-describedby)"
+          },
+          "checked": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Контролируемое состояние активности"
+          },
+          "defaultChecked": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Начальное состояние для неконтролируемого режима",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "onCheckedChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(checked: boolean) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "boolean"
+                    },
+                    "name": "checked"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Callback при изменении состояния"
+          },
+          "disabled": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Блокировка переключателя",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "switchSize": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'sm' | 'md' | 'lg'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'sm'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'md'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'lg'"
+                }
+              ]
+            },
+            "description": "Размер переключателя",
+            "defaultValue": {
+              "value": "'md'",
+              "computed": false
+            }
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Дополнительные CSS классы"
+          },
+          "name": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Имя для HTML-форм"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "компоненты-switch--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Switch label=\"Включить автоматическое сохранение\" />;"
+        },
+        {
+          "id": "компоненты-switch--active",
+          "name": "Active",
+          "snippet": "const Active = () => <Switch label=\"Тёмная тема интерфейса\" defaultChecked />;"
+        },
+        {
+          "id": "компоненты-switch--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => <Switch\r\n    label=\"Режим повышенной контрастности (WCAG AAA)\"\r\n    description=\"Увеличивает контрастность всех элементов до коэффициента не менее 7:1.\"\r\n    defaultChecked />;"
+        },
+        {
+          "id": "компоненты-switch--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\r\n  <div className=\"space-y-4\">\r\n    <Switch switchSize=\"sm\" label=\"Размер Small (sm)\" defaultChecked />\r\n    <Switch switchSize=\"md\" label=\"Размер Medium (md)\" defaultChecked />\r\n    <Switch switchSize=\"lg\" label=\"Размер Large (lg)\" defaultChecked />\r\n  </div>\r\n);"
+        },
+        {
+          "id": "компоненты-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\r\n  <div className=\"space-y-4\">\r\n    <Switch label=\"Недоступная функция (выключено)\" disabled />\r\n    <Switch label=\"Недоступная функция (включено)\" disabled defaultChecked />\r\n  </div>\r\n);"
+        }
+      ],
+      "import": "import { Switch } from 'accessible-ui-kit';"
+    },
+    "компоненты-tabs-roving-tabindex": {
+      "id": "компоненты-tabs-roving-tabindex",
+      "name": "Tabs",
+      "path": "./src/components/Tabs/Tabs.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Tabs",
+        "definedInFile": "C:\\Users\\CityLine\\Desktop\\Институт\\4 курс\\Курсовая работа\\src\\components\\Tabs\\Tabs.tsx",
+        "actualName": "Tabs",
+        "exportName": "Tabs",
+        "props": {
+          "items": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "TabItem"
+                }
+              ],
+              "raw": "TabItem[]"
+            },
+            "description": "Список вкладок с их содержимым"
+          },
+          "activeTab": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Идентификатор активной вкладки (для контролируемого режима)"
+          },
+          "defaultActiveTab": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Идентификатор вкладки по умолчанию"
+          },
+          "onChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(tabId: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "tabId"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Callback при смене вкладки"
+          },
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'line' | 'pills' | 'enclosed'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'line'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'pills'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'enclosed'"
+                }
+              ]
+            },
+            "description": "Визуальный вариант оформления",
+            "defaultValue": {
+              "value": "'line'",
+              "computed": false
+            }
+          },
+          "orientation": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'horizontal' | 'vertical'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'horizontal'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'vertical'"
+                }
+              ]
+            },
+            "description": "Ориентация вкладок: горизонтальная или вертикальная",
+            "defaultValue": {
+              "value": "'horizontal'",
+              "computed": false
+            }
+          },
+          "ariaLabel": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Подпись списка вкладок для скринридеров (aria-label для role=\"tablist\")",
+            "defaultValue": {
+              "value": "'Вкладки'",
+              "computed": false
+            }
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Дополнительные CSS классы для корневого контейнера"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "компоненты-tabs-roving-tabindex--line-variant",
+          "name": "Line Variant",
+          "snippet": "const LineVariant = () => <Tabs\r\n    items={[\r\n      {\r\n        id: 'account',\r\n        label: 'Профиль',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Input label=\"Имя пользователя\" defaultValue=\"Алексей Смирнов\" />\r\n            <Input label=\"Email\" defaultValue=\"alex@example.com\" />\r\n            <Button>Сохранить изменения</Button>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'appearance',\r\n        label: 'Внешний вид',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Switch label=\"Высококонтрастный режим\" description=\"Соответствие стандарту WCAG AAA (7:1)\" />\r\n            <Switch label=\"Анимации интерфейса\" defaultChecked />\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'notifications',\r\n        label: 'Уведомления',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-muted-foreground\">\r\n            <p>Управление push-уведомлениями и рассылками на электронную почту.</p>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'danger',\r\n        label: 'Опасная зона',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-destructive\">\r\n            <p>Удаление аккаунта и очистка всех персональных настроек.</p>\r\n            <Button variant=\"danger\">Удалить аккаунт</Button>\r\n          </div>\r\n        ),\r\n      },\r\n    ]}\r\n    variant=\"line\" />;"
+        },
+        {
+          "id": "компоненты-tabs-roving-tabindex--pills-variant",
+          "name": "Pills Variant",
+          "snippet": "const PillsVariant = () => <Tabs\r\n    items={[\r\n      {\r\n        id: 'account',\r\n        label: 'Профиль',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Input label=\"Имя пользователя\" defaultValue=\"Алексей Смирнов\" />\r\n            <Input label=\"Email\" defaultValue=\"alex@example.com\" />\r\n            <Button>Сохранить изменения</Button>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'appearance',\r\n        label: 'Внешний вид',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Switch label=\"Высококонтрастный режим\" description=\"Соответствие стандарту WCAG AAA (7:1)\" />\r\n            <Switch label=\"Анимации интерфейса\" defaultChecked />\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'notifications',\r\n        label: 'Уведомления',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-muted-foreground\">\r\n            <p>Управление push-уведомлениями и рассылками на электронную почту.</p>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'danger',\r\n        label: 'Опасная зона',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-destructive\">\r\n            <p>Удаление аккаунта и очистка всех персональных настроек.</p>\r\n            <Button variant=\"danger\">Удалить аккаунт</Button>\r\n          </div>\r\n        ),\r\n      },\r\n    ]}\r\n    variant=\"pills\" />;"
+        },
+        {
+          "id": "компоненты-tabs-roving-tabindex--enclosed-variant",
+          "name": "Enclosed Variant",
+          "snippet": "const EnclosedVariant = () => <Tabs\r\n    items={[\r\n      {\r\n        id: 'account',\r\n        label: 'Профиль',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Input label=\"Имя пользователя\" defaultValue=\"Алексей Смирнов\" />\r\n            <Input label=\"Email\" defaultValue=\"alex@example.com\" />\r\n            <Button>Сохранить изменения</Button>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'appearance',\r\n        label: 'Внешний вид',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Switch label=\"Высококонтрастный режим\" description=\"Соответствие стандарту WCAG AAA (7:1)\" />\r\n            <Switch label=\"Анимации интерфейса\" defaultChecked />\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'notifications',\r\n        label: 'Уведомления',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-muted-foreground\">\r\n            <p>Управление push-уведомлениями и рассылками на электронную почту.</p>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'danger',\r\n        label: 'Опасная зона',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-destructive\">\r\n            <p>Удаление аккаунта и очистка всех персональных настроек.</p>\r\n            <Button variant=\"danger\">Удалить аккаунт</Button>\r\n          </div>\r\n        ),\r\n      },\r\n    ]}\r\n    variant=\"enclosed\" />;"
+        },
+        {
+          "id": "компоненты-tabs-roving-tabindex--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Tabs\r\n    items={[\r\n      {\r\n        id: 'account',\r\n        label: 'Профиль',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Input label=\"Имя пользователя\" defaultValue=\"Алексей Смирнов\" />\r\n            <Input label=\"Email\" defaultValue=\"alex@example.com\" />\r\n            <Button>Сохранить изменения</Button>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'appearance',\r\n        label: 'Внешний вид',\r\n        content: (\r\n          <div className=\"space-y-4 max-w-md pt-2\">\r\n            <Switch label=\"Высококонтрастный режим\" description=\"Соответствие стандарту WCAG AAA (7:1)\" />\r\n            <Switch label=\"Анимации интерфейса\" defaultChecked />\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'notifications',\r\n        label: 'Уведомления',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-muted-foreground\">\r\n            <p>Управление push-уведомлениями и рассылками на электронную почту.</p>\r\n          </div>\r\n        ),\r\n      },\r\n      {\r\n        id: 'danger',\r\n        label: 'Опасная зона',\r\n        content: (\r\n          <div className=\"space-y-3 pt-2 text-destructive\">\r\n            <p>Удаление аккаунта и очистка всех персональных настроек.</p>\r\n            <Button variant=\"danger\">Удалить аккаунт</Button>\r\n          </div>\r\n        ),\r\n      },\r\n    ]}\r\n    orientation=\"vertical\"\r\n    variant=\"line\" />;"
+        },
+        {
+          "id": "компоненты-tabs-roving-tabindex--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => <Tabs\r\n    variant=\"pills\"\r\n    items={[\r\n      {\r\n        id: 'home',\r\n        label: 'Главная',\r\n        icon: (\r\n          <svg className=\"w-4 h-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\r\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6\" />\r\n          </svg>\r\n        ),\r\n        content: <p className=\"pt-2\">Содержимое главной страницы.</p>,\r\n      },\r\n      {\r\n        id: 'settings',\r\n        label: 'Настройки',\r\n        icon: (\r\n          <svg className=\"w-4 h-4\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\r\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z\" />\r\n            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M15 12a3 3 0 11-6 0 3 3 0 016 0z\" />\r\n          </svg>\r\n        ),\r\n        content: <p className=\"pt-2\">Параметры системы.</p>,\r\n      },\r\n    ]} />;"
+        }
+      ],
+      "import": "import { Button, Input, Switch, Tabs } from 'accessible-ui-kit';\nimport { Input } from '../Input';\nimport { Button } from '../Button';\nimport { Switch } from '../Switch';"
+    },
+    "дизайн-система-токены-и-контрастность": {
+      "id": "дизайн-система-токены-и-контрастность",
+      "name": "ТокеныиКонтрастность",
+      "path": "./src/tokens/Tokens.stories.tsx",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  4 | import { getContrastRatio, checkWcagAA, checkWcagAAA } from './contrast';\n  5 |\n> 6 | const meta: Meta = {\n    | ^\n  7 |   title: 'Дизайн-система/Токены и Контрастность',\n  8 |   parameters: {\n  9 |     docs: {\n\n./src/tokens/Tokens.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react';\nimport { useTheme } from '../theme';\nimport { themes } from './tokens';\nimport { getContrastRatio, checkWcagAA, checkWcagAAA } from './contrast';\n\nconst meta: Meta = {\n  title: 'Дизайн-система/Токены и Контрастность',\n  parameters: {\n    docs: {\n      description: {\n        component:\n          'Таблица семантических дизайн-токенов текущей темы с автоматическим расчетом контрастности по спецификации W3C WCAG 2.1.',\n      },\n    },\n  },\n};\n\nexport default meta;\n\nexport const PaletteOverview: StoryObj = {\n  render: () => {\n    const { resolvedTheme, isHighContrast } = useTheme();\n    const currentTokens = themes[resolvedTheme] || themes.light;\n\n    const colorPairs = [\n      {\n        name: 'Background & Foreground (Основной текст)',\n        bg: currentTokens.colors.background,\n        fg: currentTokens.colors.foreground,\n        bgVar: 'bg-background',\n        fgVar: 'text-foreground',\n      },\n      {\n        name: 'Card & Card Foreground (Контентные карточки)',\n        bg: currentTokens.colors.card,\n        fg: currentTokens.colors.cardForeground,\n        bgVar: 'bg-card',\n        fgVar: 'text-card-foreground',\n      },\n      {\n        name: 'Primary (Основное действие)',\n        bg: currentTokens.colors.primary,\n        fg: currentTokens.colors.primaryForeground,\n        bgVar: 'bg-primary',\n        fgVar: 'text-primary-foreground',\n      },\n      {\n        name: 'Secondary (Вторичное действие)',\n        bg: currentTokens.colors.secondary,\n        fg: currentTokens.colors.secondaryForeground,\n        bgVar: 'bg-secondary',\n        fgVar: 'text-secondary-foreground',\n      },\n      {\n        name: 'Destructive (Опасное действие / Ошибка)',\n        bg: currentTokens.colors.destructive,\n        fg: currentTokens.colors.destructiveForeground,\n        bgVar: 'bg-destructive',\n        fgVar: 'text-destructive-foreground',\n      },\n      {\n        name: 'Success (Успешное завершение)',\n        bg: currentTokens.colors.success,\n        fg: currentTokens.colors.successForeground,\n        bgVar: 'bg-success',\n        fgVar: 'text-success-foreground',\n      },\n      {\n        name: 'Warning (Предупреждение)',\n        bg: currentTokens.colors.warning,\n        fg: currentTokens.colors.warningForeground,\n        bgVar: 'bg-warning',\n        fgVar: 'text-warning-foreground',\n      },\n    ];\n\n    return (\n      <div className=\"space-y-6\">\n        <div>\n          <h2 className=\"text-2xl font-bold tracking-tight\">Палитра семантических токенов</h2>\n          <p className=\"text-sm text-muted-foreground mt-1\">\n            Активная тема: <strong className=\"text-foreground capitalize\">{resolvedTheme}</strong>{' '}\n            {isHighContrast && ' (WCAG AAA Compliance Mode)'}\n          </p>\n        </div>\n\n        <div className=\"grid grid-cols-1 gap-4\">\n          {colorPairs.map((pair) => {\n            const ratio = getContrastRatio(pair.bg, pair.fg);\n            const passAA = checkWcagAA(ratio);\n            const passAAA = checkWcagAAA(ratio);\n\n            return (\n              <div\n                key={pair.name}\n                className=\"p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4\"\n                style={{ backgroundColor: pair.bg, color: pair.fg }}\n              >\n                <div>\n                  <div className=\"font-semibold text-base\">{pair.name}</div>\n                  <div className=\"text-xs opacity-80 mt-1 font-mono\">\n                    Фон: {pair.bg} | Текст: {pair.fg}\n                  </div>\n                </div>\n\n                <div className=\"flex items-center gap-2\">\n                  <span className=\"font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10\">\n                    {ratio}:1\n                  </span>\n\n                  <span\n                    className={`text-xs px-2 py-0.5 rounded font-semibold ${\n                      passAA\n                        ? 'bg-green-600 text-white'\n                        : 'bg-red-600 text-white'\n                    }`}\n                  >\n                    WCAG AA {passAA ? '✓' : '✗'}\n                  </span>\n\n                  <span\n                    className={`text-xs px-2 py-0.5 rounded font-semibold ${\n                      passAAA\n                        ? 'bg-blue-600 text-white'\n                        : 'bg-gray-400 text-white opacity-60'\n                    }`}\n                  >\n                    WCAG AAA {passAAA ? '✓' : '✗'}\n                  </span>\n                </div>\n              </div>\n            );\n          })}\n        </div>\n\n        <div className=\"pt-4 border-t\">\n          <h3 className=\"text-lg font-semibold mb-3\">Радиусы скруглений (Radii)</h3>\n          <div className=\"flex flex-wrap gap-4 items-center\">\n            {Object.entries(currentTokens.radii).map(([name, value]) => (\n              <div\n                key={name}\n                className=\"w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold\"\n                style={{ borderRadius: value }}\n              >\n                <span>{name}</span>\n                <span className=\"text-[10px] text-muted-foreground\">{value}</span>\n              </div>\n            ))}\n          </div>\n        </div>\n      </div>\n    );\n  },\n};\n"
+      },
+      "stories": [
+        {
+          "id": "дизайн-система-токены-и-контрастность--palette-overview",
+          "name": "Palette Overview",
+          "snippet": "const PaletteOverview = () => {\r\n  const { resolvedTheme, isHighContrast } = useTheme();\r\n  const currentTokens = themes[resolvedTheme] || themes.light;\r\n\r\n  const colorPairs = [\r\n    {\r\n      name: 'Background & Foreground (Основной текст)',\r\n      bg: currentTokens.colors.background,\r\n      fg: currentTokens.colors.foreground,\r\n      bgVar: 'bg-background',\r\n      fgVar: 'text-foreground',\r\n    },\r\n    {\r\n      name: 'Card & Card Foreground (Контентные карточки)',\r\n      bg: currentTokens.colors.card,\r\n      fg: currentTokens.colors.cardForeground,\r\n      bgVar: 'bg-card',\r\n      fgVar: 'text-card-foreground',\r\n    },\r\n    {\r\n      name: 'Primary (Основное действие)',\r\n      bg: currentTokens.colors.primary,\r\n      fg: currentTokens.colors.primaryForeground,\r\n      bgVar: 'bg-primary',\r\n      fgVar: 'text-primary-foreground',\r\n    },\r\n    {\r\n      name: 'Secondary (Вторичное действие)',\r\n      bg: currentTokens.colors.secondary,\r\n      fg: currentTokens.colors.secondaryForeground,\r\n      bgVar: 'bg-secondary',\r\n      fgVar: 'text-secondary-foreground',\r\n    },\r\n    {\r\n      name: 'Destructive (Опасное действие / Ошибка)',\r\n      bg: currentTokens.colors.destructive,\r\n      fg: currentTokens.colors.destructiveForeground,\r\n      bgVar: 'bg-destructive',\r\n      fgVar: 'text-destructive-foreground',\r\n    },\r\n    {\r\n      name: 'Success (Успешное завершение)',\r\n      bg: currentTokens.colors.success,\r\n      fg: currentTokens.colors.successForeground,\r\n      bgVar: 'bg-success',\r\n      fgVar: 'text-success-foreground',\r\n    },\r\n    {\r\n      name: 'Warning (Предупреждение)',\r\n      bg: currentTokens.colors.warning,\r\n      fg: currentTokens.colors.warningForeground,\r\n      bgVar: 'bg-warning',\r\n      fgVar: 'text-warning-foreground',\r\n    },\r\n  ];\r\n\r\n  return (\r\n    <div className=\"space-y-6\">\r\n      <div>\r\n        <h2 className=\"text-2xl font-bold tracking-tight\">Палитра семантических токенов</h2>\r\n        <p className=\"text-sm text-muted-foreground mt-1\">\r\n          Активная тема: <strong className=\"text-foreground capitalize\">{resolvedTheme}</strong>{' '}\r\n          {isHighContrast && ' (WCAG AAA Compliance Mode)'}\r\n        </p>\r\n      </div>\r\n\r\n      <div className=\"grid grid-cols-1 gap-4\">\r\n        {colorPairs.map((pair) => {\r\n          const ratio = getContrastRatio(pair.bg, pair.fg);\r\n          const passAA = checkWcagAA(ratio);\r\n          const passAAA = checkWcagAAA(ratio);\r\n\r\n          return (\r\n            <div\r\n              key={pair.name}\r\n              className=\"p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4\"\r\n              style={{ backgroundColor: pair.bg, color: pair.fg }}\r\n            >\r\n              <div>\r\n                <div className=\"font-semibold text-base\">{pair.name}</div>\r\n                <div className=\"text-xs opacity-80 mt-1 font-mono\">\r\n                  Фон: {pair.bg} | Текст: {pair.fg}\r\n                </div>\r\n              </div>\r\n\r\n              <div className=\"flex items-center gap-2\">\r\n                <span className=\"font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10\">\r\n                  {ratio}:1\r\n                </span>\r\n\r\n                <span\r\n                  className={`text-xs px-2 py-0.5 rounded font-semibold ${\r\n                    passAA\r\n                      ? 'bg-green-600 text-white'\r\n                      : 'bg-red-600 text-white'\r\n                  }`}\r\n                >\r\n                  WCAG AA {passAA ? '✓' : '✗'}\r\n                </span>\r\n\r\n                <span\r\n                  className={`text-xs px-2 py-0.5 rounded font-semibold ${\r\n                    passAAA\r\n                      ? 'bg-blue-600 text-white'\r\n                      : 'bg-gray-400 text-white opacity-60'\r\n                  }`}\r\n                >\r\n                  WCAG AAA {passAAA ? '✓' : '✗'}\r\n                </span>\r\n              </div>\r\n            </div>\r\n          );\r\n        })}\r\n      </div>\r\n\r\n      <div className=\"pt-4 border-t\">\r\n        <h3 className=\"text-lg font-semibold mb-3\">Радиусы скруглений (Radii)</h3>\r\n        <div className=\"flex flex-wrap gap-4 items-center\">\r\n          {Object.entries(currentTokens.radii).map(([name, value]) => (\r\n            <div\r\n              key={name}\r\n              className=\"w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold\"\r\n              style={{ borderRadius: value }}\r\n            >\r\n              <span>{name}</span>\r\n              <span className=\"text-[10px] text-muted-foreground\">{value}</span>\r\n            </div>\r\n          ))}\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n};"
+        }
+      ]
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 1095
+  }
+}

@@ -1,0 +1,3894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/10 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/10 infos</a><span class="filter-pill ok" aria-disabled="true">50 stories ok</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note info" style="margin-bottom: 16px;">
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <pre><code>typescript: {
+  reactDocgen: 'react-docgen-typescript',
+}</code></pre>
+            Note: <code>react-docgen-typescript</code> can be slower. If performance is acceptable for your project, it generally produces better results.
+            <a href="https://storybook.js.org/docs/api/main-config/main-config-typescript#reactdocgen" target="_blank">Learn more</a>
+          </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="дизайн-система-токены-и-контрастность"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ТокеныиКонтрастность">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ТокеныиКонтрастность</h2>
+      <div class="badges">
+        <label for="c-0--err" class="badge err as-toggle">API error</label>
+        <label for="c-0--info" class="badge info as-toggle">2 infos</label>
+        <label for="c-0--stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/tokens/Tokens.stories.tsx">дизайн-система-токены-и-контрастность · ./src/tokens/Tokens.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0--err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0--info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0--stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+  4 | import { getContrastRatio, checkWcagAA, checkWcagAAA } from &#39;./contrast&#39;;
+  5 |
+&gt; 6 | const meta: Meta = {
+    | ^
+  7 |   title: &#39;Дизайн-система/Токены и Контрастность&#39;,
+  8 |   parameters: {
+  9 |     docs: {
+
+./src/tokens/Tokens.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react&#39;;
+import { useTheme } from &#39;../theme&#39;;
+import { themes } from &#39;./tokens&#39;;
+import { getContrastRatio, checkWcagAA, checkWcagAAA } from &#39;./contrast&#39;;
+
+const meta: Meta = {
+  title: &#39;Дизайн-система/Токены и Контрастность&#39;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &#39;Таблица семантических дизайн-токенов текущей темы с автоматическим расчетом контрастности по спецификации W3C WCAG 2.1.&#39;,
+      },
+    },
+  },
+};
+
+export default meta;
+
+export const PaletteOverview: StoryObj = {
+  render: () =&gt; {
+    const { resolvedTheme, isHighContrast } = useTheme();
+    const currentTokens = themes[resolvedTheme] || themes.light;
+
+    const colorPairs = [
+      {
+        name: &#39;Background &amp; Foreground (Основной текст)&#39;,
+        bg: currentTokens.colors.background,
+        fg: currentTokens.colors.foreground,
+        bgVar: &#39;bg-background&#39;,
+        fgVar: &#39;text-foreground&#39;,
+      },
+      {
+        name: &#39;Card &amp; Card Foreground (Контентные карточки)&#39;,
+        bg: currentTokens.colors.card,
+        fg: currentTokens.colors.cardForeground,
+        bgVar: &#39;bg-card&#39;,
+        fgVar: &#39;text-card-foreground&#39;,
+      },
+      {
+        name: &#39;Primary (Основное действие)&#39;,
+        bg: currentTokens.colors.primary,
+        fg: currentTokens.colors.primaryForeground,
+        bgVar: &#39;bg-primary&#39;,
+        fgVar: &#39;text-primary-foreground&#39;,
+      },
+      {
+        name: &#39;Secondary (Вторичное действие)&#39;,
+        bg: currentTokens.colors.secondary,
+        fg: currentTokens.colors.secondaryForeground,
+        bgVar: &#39;bg-secondary&#39;,
+        fgVar: &#39;text-secondary-foreground&#39;,
+      },
+      {
+        name: &#39;Destructive (Опасное действие / Ошибка)&#39;,
+        bg: currentTokens.colors.destructive,
+        fg: currentTokens.colors.destructiveForeground,
+        bgVar: &#39;bg-destructive&#39;,
+        fgVar: &#39;text-destructive-foreground&#39;,
+      },
+      {
+        name: &#39;Success (Успешное завершение)&#39;,
+        bg: currentTokens.colors.success,
+        fg: currentTokens.colors.successForeground,
+        bgVar: &#39;bg-success&#39;,
+        fgVar: &#39;text-success-foreground&#39;,
+      },
+      {
+        name: &#39;Warning (Предупреждение)&#39;,
+        bg: currentTokens.colors.warning,
+        fg: currentTokens.colors.warningForeground,
+        bgVar: &#39;bg-warning&#39;,
+        fgVar: &#39;text-warning-foreground&#39;,
+      },
+    ];
+
+    return (
+      &lt;div className=&quot;space-y-6&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 className=&quot;text-2xl font-bold tracking-tight&quot;&gt;Палитра семантических токенов&lt;/h2&gt;
+          &lt;p className=&quot;text-sm text-muted-foreground mt-1&quot;&gt;
+            Активная тема: &lt;strong className=&quot;text-foreground capitalize&quot;&gt;{resolvedTheme}&lt;/strong&gt;{&#39; &#39;}
+            {isHighContrast &amp;&amp; &#39; (WCAG AAA Compliance Mode)&#39;}
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div className=&quot;grid grid-cols-1 gap-4&quot;&gt;
+          {colorPairs.map((pair) =&gt; {
+            const ratio = getContrastRatio(pair.bg, pair.fg);
+            const passAA = checkWcagAA(ratio);
+            const passAAA = checkWcagAAA(ratio);
+
+            return (
+              &lt;div
+                key={pair.name}
+                className=&quot;p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4&quot;
+                style={{ backgroundColor: pair.bg, color: pair.fg }}
+              &gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;font-semibold text-base&quot;&gt;{pair.name}&lt;/div&gt;
+                  &lt;div className=&quot;text-xs opacity-80 mt-1 font-mono&quot;&gt;
+                    Фон: {pair.bg} | Текст: {pair.fg}
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+                  &lt;span className=&quot;font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10&quot;&gt;
+                    {ratio}:1
+                  &lt;/span&gt;
+
+                  &lt;span
+                    className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                      passAA
+                        ? &#39;bg-green-600 text-white&#39;
+                        : &#39;bg-red-600 text-white&#39;
+                    }`}
+                  &gt;
+                    WCAG AA {passAA ? &#39;✓&#39; : &#39;✗&#39;}
+                  &lt;/span&gt;
+
+                  &lt;span
+                    className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                      passAAA
+                        ? &#39;bg-blue-600 text-white&#39;
+                        : &#39;bg-gray-400 text-white opacity-60&#39;
+                    }`}
+                  &gt;
+                    WCAG AAA {passAAA ? &#39;✓&#39; : &#39;✗&#39;}
+                  &lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            );
+          })}
+        &lt;/div&gt;
+
+        &lt;div className=&quot;pt-4 border-t&quot;&gt;
+          &lt;h3 className=&quot;text-lg font-semibold mb-3&quot;&gt;Радиусы скруглений (Radii)&lt;/h3&gt;
+          &lt;div className=&quot;flex flex-wrap gap-4 items-center&quot;&gt;
+            {Object.entries(currentTokens.radii).map(([name, value]) =&gt; (
+              &lt;div
+                key={name}
+                className=&quot;w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold&quot;
+                style={{ borderRadius: value }}
+              &gt;
+                &lt;span&gt;{name}&lt;/span&gt;
+                &lt;span className=&quot;text-[10px] text-muted-foreground&quot;&gt;{value}&lt;/span&gt;
+              &lt;/div&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ТокеныиКонтрастность } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Palette Overview</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PaletteOverview = () =&gt; {
+  const { resolvedTheme, isHighContrast } = useTheme();
+  const currentTokens = themes[resolvedTheme] || themes.light;
+
+  const colorPairs = [
+    {
+      name: &#39;Background &amp; Foreground (Основной текст)&#39;,
+      bg: currentTokens.colors.background,
+      fg: currentTokens.colors.foreground,
+      bgVar: &#39;bg-background&#39;,
+      fgVar: &#39;text-foreground&#39;,
+    },
+    {
+      name: &#39;Card &amp; Card Foreground (Контентные карточки)&#39;,
+      bg: currentTokens.colors.card,
+      fg: currentTokens.colors.cardForeground,
+      bgVar: &#39;bg-card&#39;,
+      fgVar: &#39;text-card-foreground&#39;,
+    },
+    {
+      name: &#39;Primary (Основное действие)&#39;,
+      bg: currentTokens.colors.primary,
+      fg: currentTokens.colors.primaryForeground,
+      bgVar: &#39;bg-primary&#39;,
+      fgVar: &#39;text-primary-foreground&#39;,
+    },
+    {
+      name: &#39;Secondary (Вторичное действие)&#39;,
+      bg: currentTokens.colors.secondary,
+      fg: currentTokens.colors.secondaryForeground,
+      bgVar: &#39;bg-secondary&#39;,
+      fgVar: &#39;text-secondary-foreground&#39;,
+    },
+    {
+      name: &#39;Destructive (Опасное действие / Ошибка)&#39;,
+      bg: currentTokens.colors.destructive,
+      fg: currentTokens.colors.destructiveForeground,
+      bgVar: &#39;bg-destructive&#39;,
+      fgVar: &#39;text-destructive-foreground&#39;,
+    },
+    {
+      name: &#39;Success (Успешное завершение)&#39;,
+      bg: currentTokens.colors.success,
+      fg: currentTokens.colors.successForeground,
+      bgVar: &#39;bg-success&#39;,
+      fgVar: &#39;text-success-foreground&#39;,
+    },
+    {
+      name: &#39;Warning (Предупреждение)&#39;,
+      bg: currentTokens.colors.warning,
+      fg: currentTokens.colors.warningForeground,
+      bgVar: &#39;bg-warning&#39;,
+      fgVar: &#39;text-warning-foreground&#39;,
+    },
+  ];
+
+  return (
+    &lt;div className=&quot;space-y-6&quot;&gt;
+      &lt;div&gt;
+        &lt;h2 className=&quot;text-2xl font-bold tracking-tight&quot;&gt;Палитра семантических токенов&lt;/h2&gt;
+        &lt;p className=&quot;text-sm text-muted-foreground mt-1&quot;&gt;
+          Активная тема: &lt;strong className=&quot;text-foreground capitalize&quot;&gt;{resolvedTheme}&lt;/strong&gt;{&#39; &#39;}
+          {isHighContrast &amp;&amp; &#39; (WCAG AAA Compliance Mode)&#39;}
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;grid grid-cols-1 gap-4&quot;&gt;
+        {colorPairs.map((pair) =&gt; {
+          const ratio = getContrastRatio(pair.bg, pair.fg);
+          const passAA = checkWcagAA(ratio);
+          const passAAA = checkWcagAAA(ratio);
+
+          return (
+            &lt;div
+              key={pair.name}
+              className=&quot;p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4&quot;
+              style={{ backgroundColor: pair.bg, color: pair.fg }}
+            &gt;
+              &lt;div&gt;
+                &lt;div className=&quot;font-semibold text-base&quot;&gt;{pair.name}&lt;/div&gt;
+                &lt;div className=&quot;text-xs opacity-80 mt-1 font-mono&quot;&gt;
+                  Фон: {pair.bg} | Текст: {pair.fg}
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+                &lt;span className=&quot;font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10&quot;&gt;
+                  {ratio}:1
+                &lt;/span&gt;
+
+                &lt;span
+                  className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                    passAA
+                      ? &#39;bg-green-600 text-white&#39;
+                      : &#39;bg-red-600 text-white&#39;
+                  }`}
+                &gt;
+                  WCAG AA {passAA ? &#39;✓&#39; : &#39;✗&#39;}
+                &lt;/span&gt;
+
+                &lt;span
+                  className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                    passAAA
+                      ? &#39;bg-blue-600 text-white&#39;
+                      : &#39;bg-gray-400 text-white opacity-60&#39;
+                  }`}
+                &gt;
+                  WCAG AAA {passAAA ? &#39;✓&#39; : &#39;✗&#39;}
+                &lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          );
+        })}
+      &lt;/div&gt;
+
+      &lt;div className=&quot;pt-4 border-t&quot;&gt;
+        &lt;h3 className=&quot;text-lg font-semibold mb-3&quot;&gt;Радиусы скруглений (Radii)&lt;/h3&gt;
+        &lt;div className=&quot;flex flex-wrap gap-4 items-center&quot;&gt;
+          {Object.entries(currentTokens.radii).map(([name, value]) =&gt; (
+            &lt;div
+              key={name}
+              className=&quot;w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold&quot;
+              style={{ borderRadius: value }}
+            &gt;
+              &lt;span&gt;{name}&lt;/span&gt;
+              &lt;span className=&quot;text-[10px] text-muted-foreground&quot;&gt;{value}&lt;/span&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="ai-themes-aithemeassistant"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AIThemeAssistant">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AIThemeAssistant</h2>
+      <div class="badges">
+        <label for="c-1-ai-themes-aithemeassistant-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-1-ai-themes-aithemeassistant-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-ai-themes-aithemeassistant-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/AIThemeAssistant/AIThemeAssistant.stories.tsx">ai-themes-aithemeassistant · ./src/components/AIThemeAssistant/AIThemeAssistant.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-ai-themes-aithemeassistant-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-ai-themes-aithemeassistant-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-ai-themes-aithemeassistant-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src\components\AIThemeAssistant\AIThemeAssistant.tsx::AIThemeAssistant</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Автоматически применять сгенерированные токены к документу
+ */
+autoApply?: boolean = true
+
+/**
+ * Дополнительные CSS-классы
+ */
+className?: string
+
+/**
+ * Начальный режим базовой палитры
+ */
+defaultBaseMode?: &#39;light&#39; | &#39;dark&#39; | &#39;high-contrast&#39; = &#39;light&#39;
+
+/**
+ * Начальный цвет бренда в формате HEX
+ */
+defaultBrandHex?: string = &#39;#2563eb&#39;
+
+/**
+ * Целевой стандарт доступности WCAG
+ */
+defaultTargetLevel?: &#39;AA&#39; | &#39;AAA&#39; = &#39;AAA&#39;
+
+/**
+ * Callback при успешной генерации и оценке темы
+ */
+onThemeGenerated?: (result: GeneratedThemeResult) =&gt; void</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AIThemeAssistant } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;AIThemeAssistant
+    defaultBrandHex=&quot;#2563eb&quot;
+    defaultBaseMode=&quot;light&quot;
+    defaultTargetLevel=&quot;AAA&quot;
+    autoApply /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dark Brand Explorer</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DarkBrandExplorer = () =&gt; &lt;AIThemeAssistant
+    defaultBrandHex=&quot;#7c3aed&quot;
+    defaultBaseMode=&quot;dark&quot;
+    defaultTargetLevel=&quot;AA&quot;
+    autoApply /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-alert"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Alert">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Alert</h2>
+      <div class="badges">
+        <label for="c-2-alert-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-2-alert-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-alert-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Alert/Alert.stories.tsx">компоненты-alert · ./src/components/Alert/Alert.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-alert-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-alert-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-alert-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">7 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Alert\Alert.tsx::Alert</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Основное текстовое содержимое
+ */
+children?: React.ReactNode
+
+/**
+ * Подпись для кнопки закрытия (для скринридеров aria-label)
+ */
+closeLabel?: string = &#39;Закрыть уведомление&#39;
+
+/**
+ * Скрыть иконку
+ */
+hideIcon?: boolean = false
+
+/**
+ * Пользовательская иконка (переопределяет стандартную)
+ */
+icon?: React.ReactNode
+
+/**
+ * Callback при закрытии уведомления (при передаче рендерится доступная кнопка закрытия)
+ */
+onClose?: () =&gt; void
+
+/**
+ * Статус уведомления, определяющий цветовую гамму, иконку и роль доступности
+ */
+status?: &#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;error&#39; = &#39;info&#39;
+
+/**
+ * Заголовок уведомления
+ */
+title?: React.ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Alert } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Info</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Info = () =&gt; &lt;Alert status=&quot;info&quot; title=&quot;Доступно обновление&quot;&gt;Вышла новая версия дизайн-системы v1.2. Ознакомьтесь со списком изменений.&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Success</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Success = () =&gt; &lt;Alert status=&quot;success&quot; title=&quot;Изменения сохранены&quot;&gt;Все параметры темы оформления успешно применены к профилю.&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Warning</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Warning = () =&gt; &lt;Alert status=&quot;warning&quot; title=&quot;Низкий уровень контраста&quot;&gt;Выбранная пользовательская цветовая схема может затруднить чтение текста.&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error Alert</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ErrorAlert = () =&gt; &lt;Alert status=&quot;error&quot; title=&quot;Ошибка аутентификации&quot;&gt;Не удалось проверить цифровую подпись сессии. Повторите попытку входа.&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Closable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Closable = () =&gt; &lt;Alert
+    status=&quot;info&quot;
+    title=&quot;Временное уведомление&quot;
+    onClose={() =&gt; alert(&#39;Уведомление закрыто!&#39;)}&gt;Это сообщение можно закрыть нажатием на крестик или клавишей Enter/Space.&lt;/Alert&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">All Statuses</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AllStatuses = () =&gt; (
+  &lt;div className=&quot;space-y-4 max-w-xl&quot;&gt;
+    &lt;Alert status=&quot;info&quot; title=&quot;Информационное сообщение&quot; onClose={() =&gt; {}}&gt;
+      Полезная подсказка о работе интерфейса.
+    &lt;/Alert&gt;
+    &lt;Alert status=&quot;success&quot; title=&quot;Успешная операция&quot; onClose={() =&gt; {}}&gt;
+      Транзакция успешно обработана.
+    &lt;/Alert&gt;
+    &lt;Alert status=&quot;warning&quot; title=&quot;Предупреждение системы&quot; onClose={() =&gt; {}}&gt;
+      Срок действия сессии истекает через 5 минут.
+    &lt;/Alert&gt;
+    &lt;Alert status=&quot;error&quot; title=&quot;Критическая ошибка&quot; onClose={() =&gt; {}}&gt;
+      Не удалось соединиться с сервером базы данных.
+    &lt;/Alert&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-button"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Button">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
+      <div class="badges">
+        <label for="c-3-button-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-3-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-button-stories" class="badge ok as-toggle">9 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Button/Button.stories.tsx">компоненты-button · ./src/components/Button/Button.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-button-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Button\Button.tsx::Button</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>disabled?: any = false
+
+/**
+ * Растянуть кнопку на всю ширину контейнера
+ */
+fullWidth?: boolean = false
+
+/**
+ * Состояние загрузки (блокирует клики и добавляет aria-busy=&quot;true&quot;)
+ */
+isLoading?: boolean = false
+
+/**
+ * Иконка слева от текста
+ */
+leftIcon?: React.ReactNode
+
+/**
+ * Текст, отображаемый во время загрузки (для скринридеров и визуально)
+ */
+loadingText?: string
+
+/**
+ * Иконка справа от текста
+ */
+rightIcon?: React.ReactNode
+
+/**
+ * Размер кнопки
+ */
+size?: &#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; = &#39;md&#39;
+
+type?: any = &#39;button&#39;
+
+/**
+ * Визуальный вариант кнопки
+ */
+variant?: &#39;primary&#39; | &#39;secondary&#39; | &#39;outline&#39; | &#39;ghost&#39; | &#39;danger&#39; = &#39;primary&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Primary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Primary = () =&gt; &lt;Button variant=&quot;primary&quot; size=&quot;md&quot;&gt;Основное действие&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Secondary</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Secondary = () =&gt; &lt;Button variant=&quot;secondary&quot; size=&quot;md&quot;&gt;Вторичное действие&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Outline</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Outline = () =&gt; &lt;Button variant=&quot;outline&quot; size=&quot;md&quot;&gt;Контурная кнопка&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ghost</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Ghost = () =&gt; &lt;Button variant=&quot;ghost&quot; size=&quot;md&quot;&gt;Прозрачная кнопка&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Danger</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Danger = () =&gt; &lt;Button variant=&quot;danger&quot; size=&quot;md&quot;&gt;Удалить объект&lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+    &lt;Button size=&quot;sm&quot;&gt;Small (sm)&lt;/Button&gt;
+    &lt;Button size=&quot;md&quot;&gt;Medium (md)&lt;/Button&gt;
+    &lt;Button size=&quot;lg&quot;&gt;Large (lg)&lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading State</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LoadingState = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+    &lt;Button isLoading loadingText=&quot;Сохранение данных...&quot;&gt;
+      Сохранить
+    &lt;/Button&gt;
+    &lt;Button isLoading variant=&quot;secondary&quot;&gt;
+      Загрузка
+    &lt;/Button&gt;
+    &lt;Button isLoading variant=&quot;danger&quot; loadingText=&quot;Удаление...&quot;&gt;
+      Удалить
+    &lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithIcons = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-3&quot;&gt;
+    &lt;Button
+      leftIcon={
+        &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M12 4v16m8-8H4&quot; /&gt;
+        &lt;/svg&gt;
+      }
+    &gt;
+      Создать проект
+    &lt;/Button&gt;
+    &lt;Button
+      variant=&quot;secondary&quot;
+      rightIcon={
+        &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M9 5l7 7-7 7&quot; /&gt;
+        &lt;/svg&gt;
+      }
+    &gt;
+      Далее
+    &lt;/Button&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Button disabled&gt;Неактивная кнопка&lt;/Button&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-checkbox"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
+      <div class="badges">
+        <label for="c-4-checkbox-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-4-checkbox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-checkbox-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Checkbox/Checkbox.stories.tsx">компоненты-checkbox · ./src/components/Checkbox/Checkbox.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-checkbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Checkbox\Checkbox.tsx::Checkbox</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Размер чекбокса
+ */
+checkboxSize?: &#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; = &#39;md&#39;
+
+/**
+ * Дополнительное описание (связывается через aria-describedby)
+ */
+description?: React.ReactNode
+
+disabled?: any = false
+
+/**
+ * Сообщение об ошибке валидации
+ */
+error?: string | boolean
+
+/**
+ * Промежуточное состояние (aria-checked=&quot;mixed&quot;)
+ */
+isIndeterminate?: boolean = false
+
+/**
+ * Текстовая подпись чекбокса
+ */
+label?: React.ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Checkbox label=&quot;Запомнить меня на этом устройстве&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Checked</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Checked = () =&gt; &lt;Checkbox label=&quot;Получать ежемесячный дайджест&quot; defaultChecked /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Description</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithDescription = () =&gt; &lt;Checkbox
+    label=&quot;Двухфакторная аутентификация&quot;
+    description=&quot;Запрашивать код подтверждения из SMS при каждом входе с нового устройства.&quot;
+    defaultChecked /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Indeterminate State</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const IndeterminateState = () =&gt; &lt;Checkbox label=&quot;Выбрать все элементы (выбраны частично)&quot; isIndeterminate /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;space-y-3&quot;&gt;
+    &lt;Checkbox checkboxSize=&quot;sm&quot; label=&quot;Размер Small (sm)&quot; defaultChecked /&gt;
+    &lt;Checkbox checkboxSize=&quot;md&quot; label=&quot;Размер Medium (md)&quot; defaultChecked /&gt;
+    &lt;Checkbox checkboxSize=&quot;lg&quot; label=&quot;Размер Large (lg)&quot; defaultChecked /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;div className=&quot;space-y-3&quot;&gt;
+    &lt;Checkbox label=&quot;Заблокировано (не активно)&quot; disabled /&gt;
+    &lt;Checkbox label=&quot;Заблокировано (активно)&quot; disabled defaultChecked /&gt;
+    &lt;Checkbox label=&quot;Заблокировано (indeterminate)&quot; disabled isIndeterminate /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-input"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Input">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Input</h2>
+      <div class="badges">
+        <label for="c-5-input-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-5-input-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-input-stories" class="badge ok as-toggle">7 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Input/Input.stories.tsx">компоненты-input · ./src/components/Input/Input.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-input-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">9 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Input\Input.tsx::Input</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>disabled?: any = false
+
+/**
+ * Сообщение об ошибке валидации (устанавливает aria-invalid=&quot;true&quot; и role=&quot;alert&quot;)
+ */
+error?: string | boolean
+
+/**
+ * Растянуть на всю ширину контейнера
+ */
+fullWidth?: boolean = false
+
+/**
+ * Вспомогательный поясняющий текст (связывается через aria-describedby)
+ */
+helperText?: string
+
+/**
+ * Размер поля ввода
+ */
+inputSize?: &#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; = &#39;md&#39;
+
+/**
+ * Флаг обязательного для заполнения поля
+ */
+isRequired?: boolean = false
+
+/**
+ * Текстовая подпись поля (связывается через htmlFor -&gt; id по стандарту WCAG)
+ */
+label?: string
+
+/**
+ * Элемент/иконка в левой части поля (например, лупа поиска)
+ */
+leftElement?: React.ReactNode
+
+/**
+ * Элемент/иконка в правой части поля (например, кнопка очистки или переключатель пароля)
+ */
+rightElement?: React.ReactNode</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Input } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Input label=&quot;Имя пользователя&quot; placeholder=&quot;Введите ваше имя&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Helper Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithHelperText = () =&gt; &lt;Input
+    label=&quot;Электронная почта&quot;
+    placeholder=&quot;example@domain.com&quot;
+    helperText=&quot;Мы не передаем ваши данные третьим лицам.&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; &lt;Input
+    label=&quot;Пароль&quot;
+    type=&quot;password&quot;
+    defaultValue=&quot;123&quot;
+    error=&quot;Пароль должен содержать не менее 8 символов&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Required Field</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RequiredField = () =&gt; &lt;Input label=&quot;Номер телефона&quot; placeholder=&quot;+7 (999) 000-00-00&quot; isRequired /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithIcons = () =&gt; (
+  &lt;div className=&quot;space-y-4 max-w-sm&quot;&gt;
+    &lt;Input
+      label=&quot;Поиск по сайту&quot;
+      placeholder=&quot;Поиск компонентов...&quot;
+      leftElement={
+        &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+          &lt;path
+            strokeLinecap=&quot;round&quot;
+            strokeLinejoin=&quot;round&quot;
+            strokeWidth={2}
+            d=&quot;M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z&quot;
+          /&gt;
+        &lt;/svg&gt;
+      }
+    /&gt;
+    &lt;Input
+      label=&quot;Стоимость&quot;
+      placeholder=&quot;0.00&quot;
+      rightElement={&lt;span className=&quot;text-xs font-semibold&quot;&gt;₽/мес&lt;/span&gt;}
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;space-y-4 max-w-sm&quot;&gt;
+    &lt;Input label=&quot;Размер Small (sm)&quot; inputSize=&quot;sm&quot; placeholder=&quot;Компактное поле&quot; /&gt;
+    &lt;Input label=&quot;Размер Medium (md)&quot; inputSize=&quot;md&quot; placeholder=&quot;Стандартное поле&quot; /&gt;
+    &lt;Input label=&quot;Размер Large (lg)&quot; inputSize=&quot;lg&quot; placeholder=&quot;Крупное поле&quot; /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Input label=&quot;Заблокированное поле&quot; value=&quot;Значение нельзя изменить&quot; disabled /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-modal-dialog"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Modal">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Modal</h2>
+      <div class="badges">
+        <label for="c-6-modal-dialog-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-modal-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-modal-dialog-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Modal/Modal.stories.tsx">компоненты-modal-dialog · ./src/components/Modal/Modal.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-6-modal-dialog-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-6-modal-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-modal-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>File: C:\Users\CityLine\Desktop\Институт\4 курс\Курсовая работа\src\components\Modal\Modal.tsx
+Error:
+No suitable component definition found.
+You can debug your component file in this playground: https://react-docgen.dev/playground
+Code:
+import React, { useEffect, useId, useRef } from &#39;react&#39;;
+import { createPortal } from &#39;react-dom&#39;;
+import { ModalProps, ModalSize } from &#39;./types&#39;;
+import { useFocusTrap } from &#39;../../lib/useFocusTrap&#39;;
+import { cn } from &#39;../../lib/utils&#39;;
+
+const sizeMap: Record&lt;ModalSize, string&gt; = {
+  sm: &#39;max-w-sm&#39;,
+  md: &#39;max-w-md&#39;,
+  lg: &#39;max-w-lg&#39;,
+  xl: &#39;max-w-2xl&#39;,
+  full: &#39;max-w-[calc(100vw-2rem)] min-h-[calc(100vh-2rem)]&#39;,
+};
+
+export const Modal: React.FC&lt;ModalProps&gt; = ({
+  isOpen,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  size = &#39;md&#39;,
+  closeOnOverlayClick = true,
+  closeOnEsc = true,
+  initialFocusRef,
+  finalFocusRef,
+  hideCloseButton = false,
+  className,
+}) =&gt; {
+  const generatedId = useId();
+  const titleId = title ? `modal-title-${generatedId}` : undefined;
+  const descriptionId = description ? `modal-desc-${generatedId}` : undefined;
+
+  const dialogRef = useRef&lt;HTMLDivElement&gt;(null);
+
+  // Подключаем доступную циклическую ловушку фокуса
+  useFocusTrap(dialogRef, { isOpen, initialFocusRef, finalFocusRef });
+
+  // Блокировка прокрутки основного содержимого страницы
+  useEffect(() =&gt; {
+    if (!isOpen || typeof document === &#39;undefined&#39;) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = &#39;hidden&#39;;
+
+    return () =&gt; {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isOpen]);
+
+  // Обработка клавиши Escape для закрытия
+  useEffect(() =&gt; {
+    if (!isOpen || !closeOnEsc || typeof document === &#39;undefined&#39;) return;
+
+    const handleKeyDown = (e: KeyboardEvent) =&gt; {
+      if (e.key === &#39;Escape&#39;) {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+
+    document.addEventListener(&#39;keydown&#39;, handleKeyDown);
+    return () =&gt; document.removeEventListener(&#39;keydown&#39;, handleKeyDown);
+  }, [isOpen, closeOnEsc, onClose]);
+
+  if (!isOpen || typeof document === &#39;undefined&#39;) {
+    return null;
+  }
+
+  return createPortal(
+    &lt;div
+      className=&quot;fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto&quot;
+      data-testid=&quot;modal-portal&quot;
+    &gt;
+      {/* Затемненный оверлей/бэкдроп */}
+      &lt;div
+        className=&quot;fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 animate-in fade-in&quot;
+        aria-hidden=&quot;true&quot;
+        onClick={closeOnOverlayClick ? onClose : undefined}
+      /&gt;
+
+      {/* Контейнер модального диалога по стандарту WAI-ARIA Dialog */}
+      &lt;div
+        ref={dialogRef}
+        role=&quot;dialog&quot;
+        aria-modal=&quot;true&quot;
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+        className={cn(
+          // Базовая геометрия и оформление
+          &#39;relative w-full rounded-[var(--radius)] bg-card text-card-foreground border border-border shadow-2xl&#39;,
+          &#39;p-6 z-10 transition-all duration-200 animate-in zoom-in-95&#39;,
+          &#39;focus:outline-none&#39;,
+          sizeMap[size],
+          className
+        )}
+      &gt;
+        {/* Кнопка закрытия в верхнем правом углу */}
+        {!hideCloseButton &amp;&amp; (
+          &lt;button
+            type=&quot;button&quot;
+            onClick={onClose}
+            aria-label=&quot;Закрыть диалоговое окно&quot;
+            className={cn(
+              &#39;absolute right-4 top-4 p-1.5 rounded-[calc(var(--radius)-4px)] text-muted-foreground hover:text-foreground&#39;,
+              &#39;hover:bg-muted transition-colors&#39;,
+              &#39;focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2&#39;
+            )}
+          &gt;
+            &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M6 18L18 6M6 6l12 12&quot; /&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        )}
+
+        {/* Шапка модального окна */}
+        {(title || description) &amp;&amp; (
+          &lt;header className=&quot;mb-4 pr-6&quot;&gt;
+            {title &amp;&amp; (
+              &lt;h3 id={titleId} className=&quot;text-lg font-bold tracking-tight text-foreground&quot;&gt;
+                {title}
+              &lt;/h3&gt;
+            )}
+            {description &amp;&amp; (
+              &lt;p id={descriptionId} className=&quot;text-sm text-muted-foreground mt-1 leading-relaxed&quot;&gt;
+                {description}
+              &lt;/p&gt;
+            )}
+          &lt;/header&gt;
+        )}
+
+        {/* Основное тело */}
+        &lt;div className=&quot;text-sm text-foreground/90 leading-relaxed&quot;&gt;{children}&lt;/div&gt;
+
+        {/* Подвал с кнопками действий */}
+        {footer &amp;&amp; &lt;footer className=&quot;mt-6 flex items-center justify-end gap-3 pt-3 border-t&quot;&gt;{footer}&lt;/footer&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;,
+    document.body
+  );
+};
+
+Modal.displayName = &#39;Modal&#39;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Checkbox, Input, Modal } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={() =&gt; setIsOpen(true)}&gt;Открыть модальное окно&lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Справка по доступности&quot;
+        description=&quot;Основные принципы работы с экранными дикторами и клавиатурой.&quot;
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Закрыть
+            &lt;/Button&gt;
+            &lt;Button onClick={() =&gt; setIsOpen(false)}&gt;Понятно&lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;div className=&quot;space-y-3&quot;&gt;
+          &lt;p&gt;
+            Данное модальное окно удерживает фокус пользователя внутри своих границ. При нажатии
+            клавиши &lt;code&gt;Tab&lt;/code&gt; на последней кнопке фокус переходит на кнопку закрытия.
+          &lt;/p&gt;
+          &lt;p&gt;
+            Нажатие клавиши &lt;code&gt;Escape&lt;/code&gt; мгновенно закрывает окно и возвращает фокус на
+            исходную кнопку.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithForm = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+  const initialInputRef = useRef&lt;HTMLInputElement&gt;(null);
+
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={() =&gt; setIsOpen(true)}&gt;Редактировать профиль&lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Редактирование профиля&quot;
+        description=&quot;Обновите контактную информацию вашей учетной записи.&quot;
+        initialFocusRef={initialInputRef}
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Отмена
+            &lt;/Button&gt;
+            &lt;Button onClick={() =&gt; setIsOpen(false)}&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;form className=&quot;space-y-4&quot; onSubmit={(e) =&gt; e.preventDefault()}&gt;
+          &lt;Input
+            ref={initialInputRef}
+            label=&quot;Полное имя&quot;
+            defaultValue=&quot;Иван Иванов&quot;
+            isRequired
+          /&gt;
+          &lt;Input
+            label=&quot;Рабочий email&quot;
+            type=&quot;email&quot;
+            defaultValue=&quot;ivan@example.com&quot;
+            helperText=&quot;На этот адрес будут приходить уведомления.&quot;
+          /&gt;
+          &lt;Checkbox label=&quot;Уведомлять о входах с новых устройств&quot; defaultChecked /&gt;
+        &lt;/form&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Confirmation Dialog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ConfirmationDialog = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;Button variant=&quot;danger&quot; onClick={() =&gt; setIsOpen(true)}&gt;
+        Удалить аккаунт
+      &lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Подтверждение удаления&quot;
+        size=&quot;sm&quot;
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Отмена
+            &lt;/Button&gt;
+            &lt;Button variant=&quot;danger&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Да, удалить
+            &lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;p className=&quot;text-muted-foreground&quot;&gt;
+          Вы уверены? Все ваши сохраненные данные и настройки тем будут безвозвратно удалены.
+        &lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-select-listbox"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Select">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Select</h2>
+      <div class="badges">
+        <label for="c-7-select-listbox-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-7-select-listbox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-select-listbox-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Select/Select.stories.tsx">компоненты-select-listbox · ./src/components/Select/Select.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-select-listbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-select-listbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-select-listbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">13 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Select\Select.tsx::Select</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Дополнительные CSS классы
+ */
+className?: string
+
+/**
+ * Значение по умолчанию (для неконтролируемого режима)
+ */
+defaultValue?: string
+
+/**
+ * Блокировка выпадающего списка
+ */
+disabled?: boolean = false
+
+/**
+ * Ошибка валидации
+ */
+error?: string | boolean
+
+/**
+ * Вспомогательный текст-подсказка
+ */
+helperText?: string
+
+/**
+ * Идентификатор компонента
+ */
+id?: string
+
+/**
+ * Обязательное поле формы
+ */
+isRequired?: boolean = false
+
+/**
+ * Текстовая подпись поля (label)
+ */
+label?: string
+
+/**
+ * Имя поля для интеграции с HTML-формами
+ */
+name?: string
+
+/**
+ * Callback при изменении выбранного значения
+ */
+onChange?: (value: string) =&gt; void
+
+/**
+ * Список доступных вариантов выбора
+ */
+options: SelectOption[]
+
+/**
+ * Текст-плейсхолдер, когда ничего не выбрано
+ */
+placeholder?: string = &#39;Выберите вариант...&#39;
+
+/**
+ * Текущее выбранное значение (для контролируемого режима)
+ */
+value?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Select } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Select
+    label=&quot;Основной стек фронтенда&quot;
+    options={[
+      { value: &#39;react&#39;, label: &#39;React.js&#39; },
+      { value: &#39;vue&#39;, label: &#39;Vue.js&#39; },
+      { value: &#39;svelte&#39;, label: &#39;Svelte&#39; },
+      { value: &#39;angular&#39;, label: &#39;Angular&#39;, disabled: true },
+      { value: &#39;solid&#39;, label: &#39;Solid.js&#39; },
+    ]}
+    placeholder=&quot;Выберите технологию...&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Preselected</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithPreselected = () =&gt; &lt;Select
+    label=&quot;Тема оформления&quot;
+    defaultValue=&quot;vue&quot;
+    options={[
+      { value: &#39;react&#39;, label: &#39;React.js&#39; },
+      { value: &#39;vue&#39;, label: &#39;Vue.js&#39; },
+      { value: &#39;svelte&#39;, label: &#39;Svelte&#39; },
+      { value: &#39;angular&#39;, label: &#39;Angular&#39;, disabled: true },
+      { value: &#39;solid&#39;, label: &#39;Solid.js&#39; },
+    ]} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Helper Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithHelperText = () =&gt; &lt;Select
+    label=&quot;Роль в команде&quot;
+    placeholder=&quot;Выберите должность...&quot;
+    options={[
+      { value: &#39;dev&#39;, label: &#39;Frontend Developer&#39; },
+      { value: &#39;qa&#39;, label: &#39;QA Engineer&#39; },
+      { value: &#39;design&#39;, label: &#39;UI/UX Designer&#39; },
+    ]}
+    helperText=&quot;Роль определяет уровень доступа к внутренним проектам.&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithError = () =&gt; &lt;Select
+    label=&quot;Регион доставки&quot;
+    placeholder=&quot;Выберите город...&quot;
+    options={[
+      { value: &#39;msk&#39;, label: &#39;Москва&#39; },
+      { value: &#39;spb&#39;, label: &#39;Санкт-Петербург&#39; },
+    ]}
+    error=&quot;Пожалуйста, выберите город из списка&quot;
+    isRequired /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long List</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LongList = () =&gt; &lt;Select
+    label=&quot;Часовой пояс&quot;
+    placeholder=&quot;Выберите часовой пояс...&quot;
+    options={Array.from({ length: 20 }, (_, i) =&gt; ({
+      value: `gmt-${i}`,
+      label: `UTC ${i &gt;= 10 ? &#39;+&#39; : &#39;+0&#39;}${i}:00 (Город ${i + 1})`,
+    }))} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; &lt;Select
+    label=&quot;Заблокированный выбор&quot;
+    options={[
+      { value: &#39;react&#39;, label: &#39;React.js&#39; },
+      { value: &#39;vue&#39;, label: &#39;Vue.js&#39; },
+      { value: &#39;svelte&#39;, label: &#39;Svelte&#39; },
+      { value: &#39;angular&#39;, label: &#39;Angular&#39;, disabled: true },
+      { value: &#39;solid&#39;, label: &#39;Solid.js&#39; },
+    ]}
+    defaultValue=&quot;react&quot;
+    disabled /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-switch"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Switch">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Switch</h2>
+      <div class="badges">
+        <label for="c-8-switch-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-8-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-switch-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Switch/Switch.stories.tsx">компоненты-switch · ./src/components/Switch/Switch.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-8-switch-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">10 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Switch\Switch.tsx::Switch</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Контролируемое состояние активности
+ */
+checked?: boolean
+
+/**
+ * Дополнительные CSS классы
+ */
+className?: string
+
+/**
+ * Начальное состояние для неконтролируемого режима
+ */
+defaultChecked?: boolean = false
+
+/**
+ * Дополнительное описание (aria-describedby)
+ */
+description?: React.ReactNode
+
+/**
+ * Блокировка переключателя
+ */
+disabled?: boolean = false
+
+/**
+ * Уникальный идентификатор
+ */
+id?: string
+
+/**
+ * Текстовая подпись переключателя
+ */
+label?: React.ReactNode
+
+/**
+ * Имя для HTML-форм
+ */
+name?: string
+
+/**
+ * Callback при изменении состояния
+ */
+onCheckedChange?: (checked: boolean) =&gt; void
+
+/**
+ * Размер переключателя
+ */
+switchSize?: &#39;sm&#39; | &#39;md&#39; | &#39;lg&#39; = &#39;md&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Switch } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Switch label=&quot;Включить автоматическое сохранение&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Active</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Active = () =&gt; &lt;Switch label=&quot;Тёмная тема интерфейса&quot; defaultChecked /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Description</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithDescription = () =&gt; &lt;Switch
+    label=&quot;Режим повышенной контрастности (WCAG AAA)&quot;
+    description=&quot;Увеличивает контрастность всех элементов до коэффициента не менее 7:1.&quot;
+    defaultChecked /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;space-y-4&quot;&gt;
+    &lt;Switch switchSize=&quot;sm&quot; label=&quot;Размер Small (sm)&quot; defaultChecked /&gt;
+    &lt;Switch switchSize=&quot;md&quot; label=&quot;Размер Medium (md)&quot; defaultChecked /&gt;
+    &lt;Switch switchSize=&quot;lg&quot; label=&quot;Размер Large (lg)&quot; defaultChecked /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Disabled = () =&gt; (
+  &lt;div className=&quot;space-y-4&quot;&gt;
+    &lt;Switch label=&quot;Недоступная функция (выключено)&quot; disabled /&gt;
+    &lt;Switch label=&quot;Недоступная функция (включено)&quot; disabled defaultChecked /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="компоненты-tabs-roving-tabindex"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tabs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tabs</h2>
+      <div class="badges">
+        <label for="c-9-tabs-roving-tabindex-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-9-tabs-roving-tabindex-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-tabs-roving-tabindex-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Tabs/Tabs.stories.tsx">компоненты-tabs-roving-tabindex · ./src/components/Tabs/Tabs.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-tabs-roving-tabindex-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-tabs-roving-tabindex-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-tabs-roving-tabindex-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: src\components\Tabs\Tabs.tsx::Tabs</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Идентификатор активной вкладки (для контролируемого режима)
+ */
+activeTab?: string
+
+/**
+ * Подпись списка вкладок для скринридеров (aria-label для role=&quot;tablist&quot;)
+ */
+ariaLabel?: string = &#39;Вкладки&#39;
+
+/**
+ * Дополнительные CSS классы для корневого контейнера
+ */
+className?: string
+
+/**
+ * Идентификатор вкладки по умолчанию
+ */
+defaultActiveTab?: string
+
+/**
+ * Список вкладок с их содержимым
+ */
+items: TabItem[]
+
+/**
+ * Callback при смене вкладки
+ */
+onChange?: (tabId: string) =&gt; void
+
+/**
+ * Ориентация вкладок: горизонтальная или вертикальная
+ */
+orientation?: &#39;horizontal&#39; | &#39;vertical&#39; = &#39;horizontal&#39;
+
+/**
+ * Визуальный вариант оформления
+ */
+variant?: &#39;line&#39; | &#39;pills&#39; | &#39;enclosed&#39; = &#39;line&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Input, Switch, Tabs } from 'accessible-ui-kit';
+import { Input } from '../Input';
+import { Button } from '../Button';
+import { Switch } from '../Switch';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Line Variant</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const LineVariant = () =&gt; &lt;Tabs
+    items={[
+      {
+        id: &#39;account&#39;,
+        label: &#39;Профиль&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Input label=&quot;Имя пользователя&quot; defaultValue=&quot;Алексей Смирнов&quot; /&gt;
+            &lt;Input label=&quot;Email&quot; defaultValue=&quot;alex@example.com&quot; /&gt;
+            &lt;Button&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;appearance&#39;,
+        label: &#39;Внешний вид&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Switch label=&quot;Высококонтрастный режим&quot; description=&quot;Соответствие стандарту WCAG AAA (7:1)&quot; /&gt;
+            &lt;Switch label=&quot;Анимации интерфейса&quot; defaultChecked /&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;notifications&#39;,
+        label: &#39;Уведомления&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-muted-foreground&quot;&gt;
+            &lt;p&gt;Управление push-уведомлениями и рассылками на электронную почту.&lt;/p&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;danger&#39;,
+        label: &#39;Опасная зона&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-destructive&quot;&gt;
+            &lt;p&gt;Удаление аккаунта и очистка всех персональных настроек.&lt;/p&gt;
+            &lt;Button variant=&quot;danger&quot;&gt;Удалить аккаунт&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+    ]}
+    variant=&quot;line&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pills Variant</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PillsVariant = () =&gt; &lt;Tabs
+    items={[
+      {
+        id: &#39;account&#39;,
+        label: &#39;Профиль&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Input label=&quot;Имя пользователя&quot; defaultValue=&quot;Алексей Смирнов&quot; /&gt;
+            &lt;Input label=&quot;Email&quot; defaultValue=&quot;alex@example.com&quot; /&gt;
+            &lt;Button&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;appearance&#39;,
+        label: &#39;Внешний вид&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Switch label=&quot;Высококонтрастный режим&quot; description=&quot;Соответствие стандарту WCAG AAA (7:1)&quot; /&gt;
+            &lt;Switch label=&quot;Анимации интерфейса&quot; defaultChecked /&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;notifications&#39;,
+        label: &#39;Уведомления&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-muted-foreground&quot;&gt;
+            &lt;p&gt;Управление push-уведомлениями и рассылками на электронную почту.&lt;/p&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;danger&#39;,
+        label: &#39;Опасная зона&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-destructive&quot;&gt;
+            &lt;p&gt;Удаление аккаунта и очистка всех персональных настроек.&lt;/p&gt;
+            &lt;Button variant=&quot;danger&quot;&gt;Удалить аккаунт&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+    ]}
+    variant=&quot;pills&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Enclosed Variant</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const EnclosedVariant = () =&gt; &lt;Tabs
+    items={[
+      {
+        id: &#39;account&#39;,
+        label: &#39;Профиль&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Input label=&quot;Имя пользователя&quot; defaultValue=&quot;Алексей Смирнов&quot; /&gt;
+            &lt;Input label=&quot;Email&quot; defaultValue=&quot;alex@example.com&quot; /&gt;
+            &lt;Button&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;appearance&#39;,
+        label: &#39;Внешний вид&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Switch label=&quot;Высококонтрастный режим&quot; description=&quot;Соответствие стандарту WCAG AAA (7:1)&quot; /&gt;
+            &lt;Switch label=&quot;Анимации интерфейса&quot; defaultChecked /&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;notifications&#39;,
+        label: &#39;Уведомления&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-muted-foreground&quot;&gt;
+            &lt;p&gt;Управление push-уведомлениями и рассылками на электронную почту.&lt;/p&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;danger&#39;,
+        label: &#39;Опасная зона&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-destructive&quot;&gt;
+            &lt;p&gt;Удаление аккаунта и очистка всех персональных настроек.&lt;/p&gt;
+            &lt;Button variant=&quot;danger&quot;&gt;Удалить аккаунт&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+    ]}
+    variant=&quot;enclosed&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Vertical</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Vertical = () =&gt; &lt;Tabs
+    items={[
+      {
+        id: &#39;account&#39;,
+        label: &#39;Профиль&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Input label=&quot;Имя пользователя&quot; defaultValue=&quot;Алексей Смирнов&quot; /&gt;
+            &lt;Input label=&quot;Email&quot; defaultValue=&quot;alex@example.com&quot; /&gt;
+            &lt;Button&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;appearance&#39;,
+        label: &#39;Внешний вид&#39;,
+        content: (
+          &lt;div className=&quot;space-y-4 max-w-md pt-2&quot;&gt;
+            &lt;Switch label=&quot;Высококонтрастный режим&quot; description=&quot;Соответствие стандарту WCAG AAA (7:1)&quot; /&gt;
+            &lt;Switch label=&quot;Анимации интерфейса&quot; defaultChecked /&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;notifications&#39;,
+        label: &#39;Уведомления&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-muted-foreground&quot;&gt;
+            &lt;p&gt;Управление push-уведомлениями и рассылками на электронную почту.&lt;/p&gt;
+          &lt;/div&gt;
+        ),
+      },
+      {
+        id: &#39;danger&#39;,
+        label: &#39;Опасная зона&#39;,
+        content: (
+          &lt;div className=&quot;space-y-3 pt-2 text-destructive&quot;&gt;
+            &lt;p&gt;Удаление аккаунта и очистка всех персональных настроек.&lt;/p&gt;
+            &lt;Button variant=&quot;danger&quot;&gt;Удалить аккаунт&lt;/Button&gt;
+          &lt;/div&gt;
+        ),
+      },
+    ]}
+    orientation=&quot;vertical&quot;
+    variant=&quot;line&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithIcons = () =&gt; &lt;Tabs
+    variant=&quot;pills&quot;
+    items={[
+      {
+        id: &#39;home&#39;,
+        label: &#39;Главная&#39;,
+        icon: (
+          &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot;&gt;
+            &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6&quot; /&gt;
+          &lt;/svg&gt;
+        ),
+        content: &lt;p className=&quot;pt-2&quot;&gt;Содержимое главной страницы.&lt;/p&gt;,
+      },
+      {
+        id: &#39;settings&#39;,
+        label: &#39;Настройки&#39;,
+        icon: (
+          &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot;&gt;
+            &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z&quot; /&gt;
+            &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M15 12a3 3 0 11-6 0 3 3 0 016 0z&quot; /&gt;
+          &lt;/svg&gt;
+        ),
+        content: &lt;p className=&quot;pt-2&quot;&gt;Параметры системы.&lt;/p&gt;,
+      },
+    ]} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="ТокеныиКонтрастность">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> ТокеныиКонтрастность</h2>
+      <div class="badges">
+        <label for="c-error-0--err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0--info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-0--stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/tokens/Tokens.stories.tsx">дизайн-система-токены-и-контрастность · ./src/tokens/Tokens.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0--err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0--info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0--stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+  4 | import { getContrastRatio, checkWcagAA, checkWcagAAA } from &#39;./contrast&#39;;
+  5 |
+&gt; 6 | const meta: Meta = {
+    | ^
+  7 |   title: &#39;Дизайн-система/Токены и Контрастность&#39;,
+  8 |   parameters: {
+  9 |     docs: {
+
+./src/tokens/Tokens.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react&#39;;
+import { useTheme } from &#39;../theme&#39;;
+import { themes } from &#39;./tokens&#39;;
+import { getContrastRatio, checkWcagAA, checkWcagAAA } from &#39;./contrast&#39;;
+
+const meta: Meta = {
+  title: &#39;Дизайн-система/Токены и Контрастность&#39;,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          &#39;Таблица семантических дизайн-токенов текущей темы с автоматическим расчетом контрастности по спецификации W3C WCAG 2.1.&#39;,
+      },
+    },
+  },
+};
+
+export default meta;
+
+export const PaletteOverview: StoryObj = {
+  render: () =&gt; {
+    const { resolvedTheme, isHighContrast } = useTheme();
+    const currentTokens = themes[resolvedTheme] || themes.light;
+
+    const colorPairs = [
+      {
+        name: &#39;Background &amp; Foreground (Основной текст)&#39;,
+        bg: currentTokens.colors.background,
+        fg: currentTokens.colors.foreground,
+        bgVar: &#39;bg-background&#39;,
+        fgVar: &#39;text-foreground&#39;,
+      },
+      {
+        name: &#39;Card &amp; Card Foreground (Контентные карточки)&#39;,
+        bg: currentTokens.colors.card,
+        fg: currentTokens.colors.cardForeground,
+        bgVar: &#39;bg-card&#39;,
+        fgVar: &#39;text-card-foreground&#39;,
+      },
+      {
+        name: &#39;Primary (Основное действие)&#39;,
+        bg: currentTokens.colors.primary,
+        fg: currentTokens.colors.primaryForeground,
+        bgVar: &#39;bg-primary&#39;,
+        fgVar: &#39;text-primary-foreground&#39;,
+      },
+      {
+        name: &#39;Secondary (Вторичное действие)&#39;,
+        bg: currentTokens.colors.secondary,
+        fg: currentTokens.colors.secondaryForeground,
+        bgVar: &#39;bg-secondary&#39;,
+        fgVar: &#39;text-secondary-foreground&#39;,
+      },
+      {
+        name: &#39;Destructive (Опасное действие / Ошибка)&#39;,
+        bg: currentTokens.colors.destructive,
+        fg: currentTokens.colors.destructiveForeground,
+        bgVar: &#39;bg-destructive&#39;,
+        fgVar: &#39;text-destructive-foreground&#39;,
+      },
+      {
+        name: &#39;Success (Успешное завершение)&#39;,
+        bg: currentTokens.colors.success,
+        fg: currentTokens.colors.successForeground,
+        bgVar: &#39;bg-success&#39;,
+        fgVar: &#39;text-success-foreground&#39;,
+      },
+      {
+        name: &#39;Warning (Предупреждение)&#39;,
+        bg: currentTokens.colors.warning,
+        fg: currentTokens.colors.warningForeground,
+        bgVar: &#39;bg-warning&#39;,
+        fgVar: &#39;text-warning-foreground&#39;,
+      },
+    ];
+
+    return (
+      &lt;div className=&quot;space-y-6&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 className=&quot;text-2xl font-bold tracking-tight&quot;&gt;Палитра семантических токенов&lt;/h2&gt;
+          &lt;p className=&quot;text-sm text-muted-foreground mt-1&quot;&gt;
+            Активная тема: &lt;strong className=&quot;text-foreground capitalize&quot;&gt;{resolvedTheme}&lt;/strong&gt;{&#39; &#39;}
+            {isHighContrast &amp;&amp; &#39; (WCAG AAA Compliance Mode)&#39;}
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div className=&quot;grid grid-cols-1 gap-4&quot;&gt;
+          {colorPairs.map((pair) =&gt; {
+            const ratio = getContrastRatio(pair.bg, pair.fg);
+            const passAA = checkWcagAA(ratio);
+            const passAAA = checkWcagAAA(ratio);
+
+            return (
+              &lt;div
+                key={pair.name}
+                className=&quot;p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4&quot;
+                style={{ backgroundColor: pair.bg, color: pair.fg }}
+              &gt;
+                &lt;div&gt;
+                  &lt;div className=&quot;font-semibold text-base&quot;&gt;{pair.name}&lt;/div&gt;
+                  &lt;div className=&quot;text-xs opacity-80 mt-1 font-mono&quot;&gt;
+                    Фон: {pair.bg} | Текст: {pair.fg}
+                  &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+                  &lt;span className=&quot;font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10&quot;&gt;
+                    {ratio}:1
+                  &lt;/span&gt;
+
+                  &lt;span
+                    className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                      passAA
+                        ? &#39;bg-green-600 text-white&#39;
+                        : &#39;bg-red-600 text-white&#39;
+                    }`}
+                  &gt;
+                    WCAG AA {passAA ? &#39;✓&#39; : &#39;✗&#39;}
+                  &lt;/span&gt;
+
+                  &lt;span
+                    className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                      passAAA
+                        ? &#39;bg-blue-600 text-white&#39;
+                        : &#39;bg-gray-400 text-white opacity-60&#39;
+                    }`}
+                  &gt;
+                    WCAG AAA {passAAA ? &#39;✓&#39; : &#39;✗&#39;}
+                  &lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            );
+          })}
+        &lt;/div&gt;
+
+        &lt;div className=&quot;pt-4 border-t&quot;&gt;
+          &lt;h3 className=&quot;text-lg font-semibold mb-3&quot;&gt;Радиусы скруглений (Radii)&lt;/h3&gt;
+          &lt;div className=&quot;flex flex-wrap gap-4 items-center&quot;&gt;
+            {Object.entries(currentTokens.radii).map(([name, value]) =&gt; (
+              &lt;div
+                key={name}
+                className=&quot;w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold&quot;
+                style={{ borderRadius: value }}
+              &gt;
+                &lt;span&gt;{name}&lt;/span&gt;
+                &lt;span className=&quot;text-[10px] text-muted-foreground&quot;&gt;{value}&lt;/span&gt;
+              &lt;/div&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { ТокеныиКонтрастность } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Palette Overview</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const PaletteOverview = () =&gt; {
+  const { resolvedTheme, isHighContrast } = useTheme();
+  const currentTokens = themes[resolvedTheme] || themes.light;
+
+  const colorPairs = [
+    {
+      name: &#39;Background &amp; Foreground (Основной текст)&#39;,
+      bg: currentTokens.colors.background,
+      fg: currentTokens.colors.foreground,
+      bgVar: &#39;bg-background&#39;,
+      fgVar: &#39;text-foreground&#39;,
+    },
+    {
+      name: &#39;Card &amp; Card Foreground (Контентные карточки)&#39;,
+      bg: currentTokens.colors.card,
+      fg: currentTokens.colors.cardForeground,
+      bgVar: &#39;bg-card&#39;,
+      fgVar: &#39;text-card-foreground&#39;,
+    },
+    {
+      name: &#39;Primary (Основное действие)&#39;,
+      bg: currentTokens.colors.primary,
+      fg: currentTokens.colors.primaryForeground,
+      bgVar: &#39;bg-primary&#39;,
+      fgVar: &#39;text-primary-foreground&#39;,
+    },
+    {
+      name: &#39;Secondary (Вторичное действие)&#39;,
+      bg: currentTokens.colors.secondary,
+      fg: currentTokens.colors.secondaryForeground,
+      bgVar: &#39;bg-secondary&#39;,
+      fgVar: &#39;text-secondary-foreground&#39;,
+    },
+    {
+      name: &#39;Destructive (Опасное действие / Ошибка)&#39;,
+      bg: currentTokens.colors.destructive,
+      fg: currentTokens.colors.destructiveForeground,
+      bgVar: &#39;bg-destructive&#39;,
+      fgVar: &#39;text-destructive-foreground&#39;,
+    },
+    {
+      name: &#39;Success (Успешное завершение)&#39;,
+      bg: currentTokens.colors.success,
+      fg: currentTokens.colors.successForeground,
+      bgVar: &#39;bg-success&#39;,
+      fgVar: &#39;text-success-foreground&#39;,
+    },
+    {
+      name: &#39;Warning (Предупреждение)&#39;,
+      bg: currentTokens.colors.warning,
+      fg: currentTokens.colors.warningForeground,
+      bgVar: &#39;bg-warning&#39;,
+      fgVar: &#39;text-warning-foreground&#39;,
+    },
+  ];
+
+  return (
+    &lt;div className=&quot;space-y-6&quot;&gt;
+      &lt;div&gt;
+        &lt;h2 className=&quot;text-2xl font-bold tracking-tight&quot;&gt;Палитра семантических токенов&lt;/h2&gt;
+        &lt;p className=&quot;text-sm text-muted-foreground mt-1&quot;&gt;
+          Активная тема: &lt;strong className=&quot;text-foreground capitalize&quot;&gt;{resolvedTheme}&lt;/strong&gt;{&#39; &#39;}
+          {isHighContrast &amp;&amp; &#39; (WCAG AAA Compliance Mode)&#39;}
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;grid grid-cols-1 gap-4&quot;&gt;
+        {colorPairs.map((pair) =&gt; {
+          const ratio = getContrastRatio(pair.bg, pair.fg);
+          const passAA = checkWcagAA(ratio);
+          const passAAA = checkWcagAAA(ratio);
+
+          return (
+            &lt;div
+              key={pair.name}
+              className=&quot;p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-4&quot;
+              style={{ backgroundColor: pair.bg, color: pair.fg }}
+            &gt;
+              &lt;div&gt;
+                &lt;div className=&quot;font-semibold text-base&quot;&gt;{pair.name}&lt;/div&gt;
+                &lt;div className=&quot;text-xs opacity-80 mt-1 font-mono&quot;&gt;
+                  Фон: {pair.bg} | Текст: {pair.fg}
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div className=&quot;flex items-center gap-2&quot;&gt;
+                &lt;span className=&quot;font-mono font-bold text-sm px-2.5 py-1 rounded border bg-black/10 dark:bg-white/10&quot;&gt;
+                  {ratio}:1
+                &lt;/span&gt;
+
+                &lt;span
+                  className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                    passAA
+                      ? &#39;bg-green-600 text-white&#39;
+                      : &#39;bg-red-600 text-white&#39;
+                  }`}
+                &gt;
+                  WCAG AA {passAA ? &#39;✓&#39; : &#39;✗&#39;}
+                &lt;/span&gt;
+
+                &lt;span
+                  className={`text-xs px-2 py-0.5 rounded font-semibold ${
+                    passAAA
+                      ? &#39;bg-blue-600 text-white&#39;
+                      : &#39;bg-gray-400 text-white opacity-60&#39;
+                  }`}
+                &gt;
+                  WCAG AAA {passAAA ? &#39;✓&#39; : &#39;✗&#39;}
+                &lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          );
+        })}
+      &lt;/div&gt;
+
+      &lt;div className=&quot;pt-4 border-t&quot;&gt;
+        &lt;h3 className=&quot;text-lg font-semibold mb-3&quot;&gt;Радиусы скруглений (Radii)&lt;/h3&gt;
+        &lt;div className=&quot;flex flex-wrap gap-4 items-center&quot;&gt;
+          {Object.entries(currentTokens.radii).map(([name, value]) =&gt; (
+            &lt;div
+              key={name}
+              className=&quot;w-24 h-16 border-2 border-primary bg-primary/10 flex flex-col items-center justify-center text-xs font-mono font-semibold&quot;
+              style={{ borderRadius: value }}
+            &gt;
+              &lt;span&gt;{name}&lt;/span&gt;
+              &lt;span className=&quot;text-[10px] text-muted-foreground&quot;&gt;{value}&lt;/span&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      
+        <section class="group">
+          <input id="no-component-definition-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-definition-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component definition found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Modal">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Modal</h2>
+      <div class="badges">
+        <label for="c-error-0-modal-dialog-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-modal-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-modal-dialog-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Modal/Modal.stories.tsx">компоненты-modal-dialog · ./src/components/Modal/Modal.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-modal-dialog-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-modal-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-modal-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>File: C:\Users\CityLine\Desktop\Институт\4 курс\Курсовая работа\src\components\Modal\Modal.tsx
+Error:
+No suitable component definition found.
+You can debug your component file in this playground: https://react-docgen.dev/playground
+Code:
+import React, { useEffect, useId, useRef } from &#39;react&#39;;
+import { createPortal } from &#39;react-dom&#39;;
+import { ModalProps, ModalSize } from &#39;./types&#39;;
+import { useFocusTrap } from &#39;../../lib/useFocusTrap&#39;;
+import { cn } from &#39;../../lib/utils&#39;;
+
+const sizeMap: Record&lt;ModalSize, string&gt; = {
+  sm: &#39;max-w-sm&#39;,
+  md: &#39;max-w-md&#39;,
+  lg: &#39;max-w-lg&#39;,
+  xl: &#39;max-w-2xl&#39;,
+  full: &#39;max-w-[calc(100vw-2rem)] min-h-[calc(100vh-2rem)]&#39;,
+};
+
+export const Modal: React.FC&lt;ModalProps&gt; = ({
+  isOpen,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  size = &#39;md&#39;,
+  closeOnOverlayClick = true,
+  closeOnEsc = true,
+  initialFocusRef,
+  finalFocusRef,
+  hideCloseButton = false,
+  className,
+}) =&gt; {
+  const generatedId = useId();
+  const titleId = title ? `modal-title-${generatedId}` : undefined;
+  const descriptionId = description ? `modal-desc-${generatedId}` : undefined;
+
+  const dialogRef = useRef&lt;HTMLDivElement&gt;(null);
+
+  // Подключаем доступную циклическую ловушку фокуса
+  useFocusTrap(dialogRef, { isOpen, initialFocusRef, finalFocusRef });
+
+  // Блокировка прокрутки основного содержимого страницы
+  useEffect(() =&gt; {
+    if (!isOpen || typeof document === &#39;undefined&#39;) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = &#39;hidden&#39;;
+
+    return () =&gt; {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isOpen]);
+
+  // Обработка клавиши Escape для закрытия
+  useEffect(() =&gt; {
+    if (!isOpen || !closeOnEsc || typeof document === &#39;undefined&#39;) return;
+
+    const handleKeyDown = (e: KeyboardEvent) =&gt; {
+      if (e.key === &#39;Escape&#39;) {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+
+    document.addEventListener(&#39;keydown&#39;, handleKeyDown);
+    return () =&gt; document.removeEventListener(&#39;keydown&#39;, handleKeyDown);
+  }, [isOpen, closeOnEsc, onClose]);
+
+  if (!isOpen || typeof document === &#39;undefined&#39;) {
+    return null;
+  }
+
+  return createPortal(
+    &lt;div
+      className=&quot;fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto&quot;
+      data-testid=&quot;modal-portal&quot;
+    &gt;
+      {/* Затемненный оверлей/бэкдроп */}
+      &lt;div
+        className=&quot;fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200 animate-in fade-in&quot;
+        aria-hidden=&quot;true&quot;
+        onClick={closeOnOverlayClick ? onClose : undefined}
+      /&gt;
+
+      {/* Контейнер модального диалога по стандарту WAI-ARIA Dialog */}
+      &lt;div
+        ref={dialogRef}
+        role=&quot;dialog&quot;
+        aria-modal=&quot;true&quot;
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+        className={cn(
+          // Базовая геометрия и оформление
+          &#39;relative w-full rounded-[var(--radius)] bg-card text-card-foreground border border-border shadow-2xl&#39;,
+          &#39;p-6 z-10 transition-all duration-200 animate-in zoom-in-95&#39;,
+          &#39;focus:outline-none&#39;,
+          sizeMap[size],
+          className
+        )}
+      &gt;
+        {/* Кнопка закрытия в верхнем правом углу */}
+        {!hideCloseButton &amp;&amp; (
+          &lt;button
+            type=&quot;button&quot;
+            onClick={onClose}
+            aria-label=&quot;Закрыть диалоговое окно&quot;
+            className={cn(
+              &#39;absolute right-4 top-4 p-1.5 rounded-[calc(var(--radius)-4px)] text-muted-foreground hover:text-foreground&#39;,
+              &#39;hover:bg-muted transition-colors&#39;,
+              &#39;focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2&#39;
+            )}
+          &gt;
+            &lt;svg className=&quot;w-4 h-4&quot; fill=&quot;none&quot; viewBox=&quot;0 0 24 24&quot; stroke=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;path strokeLinecap=&quot;round&quot; strokeLinejoin=&quot;round&quot; strokeWidth={2} d=&quot;M6 18L18 6M6 6l12 12&quot; /&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        )}
+
+        {/* Шапка модального окна */}
+        {(title || description) &amp;&amp; (
+          &lt;header className=&quot;mb-4 pr-6&quot;&gt;
+            {title &amp;&amp; (
+              &lt;h3 id={titleId} className=&quot;text-lg font-bold tracking-tight text-foreground&quot;&gt;
+                {title}
+              &lt;/h3&gt;
+            )}
+            {description &amp;&amp; (
+              &lt;p id={descriptionId} className=&quot;text-sm text-muted-foreground mt-1 leading-relaxed&quot;&gt;
+                {description}
+              &lt;/p&gt;
+            )}
+          &lt;/header&gt;
+        )}
+
+        {/* Основное тело */}
+        &lt;div className=&quot;text-sm text-foreground/90 leading-relaxed&quot;&gt;{children}&lt;/div&gt;
+
+        {/* Подвал с кнопками действий */}
+        {footer &amp;&amp; &lt;footer className=&quot;mt-6 flex items-center justify-end gap-3 pt-3 border-t&quot;&gt;{footer}&lt;/footer&gt;}
+      &lt;/div&gt;
+    &lt;/div&gt;,
+    document.body
+  );
+};
+
+Modal.displayName = &#39;Modal&#39;;
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, Checkbox, Input, Modal } from 'accessible-ui-kit';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={() =&gt; setIsOpen(true)}&gt;Открыть модальное окно&lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Справка по доступности&quot;
+        description=&quot;Основные принципы работы с экранными дикторами и клавиатурой.&quot;
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Закрыть
+            &lt;/Button&gt;
+            &lt;Button onClick={() =&gt; setIsOpen(false)}&gt;Понятно&lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;div className=&quot;space-y-3&quot;&gt;
+          &lt;p&gt;
+            Данное модальное окно удерживает фокус пользователя внутри своих границ. При нажатии
+            клавиши &lt;code&gt;Tab&lt;/code&gt; на последней кнопке фокус переходит на кнопку закрытия.
+          &lt;/p&gt;
+          &lt;p&gt;
+            Нажатие клавиши &lt;code&gt;Escape&lt;/code&gt; мгновенно закрывает окно и возвращает фокус на
+            исходную кнопку.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithForm = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+  const initialInputRef = useRef&lt;HTMLInputElement&gt;(null);
+
+  return (
+    &lt;div&gt;
+      &lt;Button onClick={() =&gt; setIsOpen(true)}&gt;Редактировать профиль&lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Редактирование профиля&quot;
+        description=&quot;Обновите контактную информацию вашей учетной записи.&quot;
+        initialFocusRef={initialInputRef}
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Отмена
+            &lt;/Button&gt;
+            &lt;Button onClick={() =&gt; setIsOpen(false)}&gt;Сохранить изменения&lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;form className=&quot;space-y-4&quot; onSubmit={(e) =&gt; e.preventDefault()}&gt;
+          &lt;Input
+            ref={initialInputRef}
+            label=&quot;Полное имя&quot;
+            defaultValue=&quot;Иван Иванов&quot;
+            isRequired
+          /&gt;
+          &lt;Input
+            label=&quot;Рабочий email&quot;
+            type=&quot;email&quot;
+            defaultValue=&quot;ivan@example.com&quot;
+            helperText=&quot;На этот адрес будут приходить уведомления.&quot;
+          /&gt;
+          &lt;Checkbox label=&quot;Уведомлять о входах с новых устройств&quot; defaultChecked /&gt;
+        &lt;/form&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Confirmation Dialog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ConfirmationDialog = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;Button variant=&quot;danger&quot; onClick={() =&gt; setIsOpen(true)}&gt;
+        Удалить аккаунт
+      &lt;/Button&gt;
+
+      &lt;Modal
+        isOpen={isOpen}
+        onClose={() =&gt; setIsOpen(false)}
+        title=&quot;Подтверждение удаления&quot;
+        size=&quot;sm&quot;
+        footer={
+          &lt;&gt;
+            &lt;Button variant=&quot;secondary&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Отмена
+            &lt;/Button&gt;
+            &lt;Button variant=&quot;danger&quot; onClick={() =&gt; setIsOpen(false)}&gt;
+              Да, удалить
+            &lt;/Button&gt;
+          &lt;/&gt;
+        }
+      &gt;
+        &lt;p className=&quot;text-muted-foreground&quot;&gt;
+          Вы уверены? Все ваши сохраненные данные и настройки тем будут безвозвратно удалены.
+        &lt;/p&gt;
+      &lt;/Modal&gt;
+    &lt;/div&gt;
+  );
+};</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  
